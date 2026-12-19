@@ -53,7 +53,7 @@ The seven stages group related checks. Their execution order varied by cloud. Th
 
 ## 4. Cross-cloud Comparison Summary
 
-| Item | 🟧 AWS | 🟦 Azure | 🟥 GCP |
+| Item | 🟧 AWS | 🟦 Azure | 🟩 GCP |
 |---|---|---|---|
 | **Load balancer** | Application Load Balancer (ALB) | Application Gateway v2 (Standard_v2) | External Application Load Balancer (Global) |
 | **Compute** | 2 standalone EC2 instances (placed per AZ) | 2 Linux VMs with Zones specified (Zone 1 / 2) | Managed Instance Group (Regional, 2 instances) |
@@ -180,7 +180,7 @@ These are the English translations (`.en.md`) of the Japanese originals, added 2
 - [Troubleshooting](docs/azure/04-troubleshooting.en.md) │ [Results](docs/azure/05-results.en.md) │ [Lessons Learned](docs/azure/06-lessons-learned.en.md)
 - [CI/CD & OIDC](docs/azure/07-cicd-oidc-remote-state.en.md) │ [Monitoring Design](docs/azure/08-monitoring.en.md)
 
-### 🟥 GCP (red)
+### 🟩 GCP (green)
 - Provider guide: [gcp/README.en.md](gcp/README.en.md)
 - [GCP Scenario](docs/gcp/01-scenario.en.md) │ [Architecture](docs/gcp/02-architecture.en.md) │ [Implementation Steps](docs/gcp/03-implementation.en.md)
 - [Troubleshooting](docs/gcp/04-troubleshooting.en.md) │ [Results](docs/gcp/05-results.en.md) │ [Lessons Learned](docs/gcp/06-lessons-learned.en.md)
