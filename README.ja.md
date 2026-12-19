@@ -53,7 +53,7 @@
 
 ## 4. 3社横断 比較サマリー
 
-| 項目 | 🟧 AWS | 🟦 Azure | 🟥 GCP |
+| 項目 | 🟧 AWS | 🟦 Azure | 🟩 GCP |
 |---|---|---|---|
 | **ロードバランサー** | Application Load Balancer (ALB) | Application Gateway v2 (Standard_v2) | External Application Load Balancer (Global) |
 | **コンピュート** | EC2 単体 x 2（AZ別配置） | Zone指定 Linux VM 2台（Zone 1 / 2） | Managed Instance Group (Regional, 2インスタンス) |
@@ -173,7 +173,7 @@ CI/CD パイプラインを稼働させる場合、GitHub リポジトリの Var
 - [トラブルシューティング](docs/azure/04-troubleshooting.md) │ [検証結果](docs/azure/05-results.md) │ [学び・考察](docs/azure/06-lessons-learned.md)
 - [CI/CD & OIDC](docs/azure/07-cicd-oidc-remote-state.md) │ [監視設計](docs/azure/08-monitoring.md)
 
-### 🟥 GCP
+### 🟩 GCP
 - [GCP シナリオ](docs/gcp/01-scenario.md) │ [アーキテクチャ](docs/gcp/02-architecture.md) │ [実装手順](docs/gcp/03-implementation.md)
 - [トラブルシューティング](docs/gcp/04-troubleshooting.md) │ [検証結果](docs/gcp/05-results.md) │ [学び・考察](docs/gcp/06-lessons-learned.md)
 - [CI/CD & WIF](docs/gcp/07-cicd-oidc-remote-state.md) │ [監視設計](docs/gcp/08-monitoring.md)
