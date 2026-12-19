@@ -44,7 +44,7 @@
 
 ## 3. 障害試験で観測できたこと
 
-- **[AWS](aws/08-monitoring.md)**　EC2停止時にTargetは `unused` となり、異常Target数のアラームは発報しなかった。追加したStatusCheck監視で同じ停止を再試験した記録は見当たらない。図中の発報・解消は期待動作として扱う。実際に発報・解消を確認したのは、正常な2台を残して未使用ポート81を登録した別試験だ。
+- **[AWS](aws/08-monitoring.md)**　EC2停止時にTargetは `unused` となり、異常Target数のアラームは発報しなかった。追加したStatusCheck監視で同じ停止を再試験した記録は見当たらない。[変更前の図](https://github.com/moruku36/cloud-validation-level2-multicloud/blob/89b96f071863206c06863dc312e1b529eb85848f/docs/aws/08-monitoring.md#L126)にある発報・解消は期待動作として扱う。実際に発報・解消を確認したのは、正常な2台を残して未使用ポート81を登録した別試験だ。
 - **[Azure](azure/08-monitoring.md)**　VM 1台を割り当て解除し、バックエンド異常とHTTP 200を確認。再起動後に正常へ戻った。ヘルスプローブの判定と監視の評価窓には時間差がある。
 - **[GCP](gcp/08-monitoring.md)**　MIGの目標台数を2→1→2と変更し、容量アラートと2台への復帰を確認した。目標を2台に保ったままアプリ障害を起こし、MIGが自力で修復できるかは未確認だ。[自動修復の仕様](https://docs.cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs)
 

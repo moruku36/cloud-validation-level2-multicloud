@@ -33,44 +33,7 @@ This temporary policy is deleted after bootstrap completes. When bootstrap resou
 
 ## OIDC Authentication and CI/CD Pipeline Flow
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as Developer
-    participant GH as GitHub Actions Runner
-    participant OIDC as GitHub OIDC Provider
-    participant STS as AWS STS
-    participant IAM as AWS IAM Role
-    participant S3State as S3 Remote State Bucket
-    participant Infra as AWS VPC / ALB / EC2
-
-    Note over Dev,GH: When a PR is created (terraform-pr.yml)
-    Dev->>GH: Open Pull Request
-    GH->>OIDC: Request ID Token (JWT) (id-token: write)
-    OIDC-->>GH: Signed JWT (sub: repo:owner/repo:pull_request)
-    GH->>STS: AssumeRoleWithWebIdentity (JWT)
-    STS->>IAM: Verify Trust Policy (Audience & Subject)
-    IAM-->>STS: Issue temporary credentials (Read-only permissions)
-    STS-->>GH: STS Temporary Credentials (valid for 1 hour)
-    GH->>S3State: Fetch tfstate (use_lockfile = true / acquire lock)
-    GH->>Infra: Read-only API calls (terraform plan)
-    GH->>S3State: Release lock (delete .tflock)
-    GH-->>Dev: Show the Plan result in a PR comment
-
-    Note over Dev,GH: When merged to main (terraform-apply.yml)
-    Dev->>GH: Merge to the main branch
-    GH->>OIDC: Request ID Token (Environment: terraform-production)
-    OIDC-->>GH: Signed JWT (sub: repo:owner/repo:ref:refs/heads/main)
-    GH->>STS: AssumeRoleWithWebIdentity (JWT)
-    STS->>IAM: Verify Trust Policy (Audience & Subject)
-    IAM-->>STS: Issue temporary credentials (Apply permissions)
-    STS-->>GH: STS Temporary Credentials
-    GH->>S3State: Acquire exclusive lock (create <state>.tflock)
-    GH->>Infra: terraform apply (create/update resources)
-    GH->>S3State: Upload new tfstate
-    GH->>S3State: Release exclusive lock (delete .tflock)
-    GH-->>Dev: Apply completion notification
-```
+![AWS exchanges a GitHub identity token for temporary credentials. The two paths show plan and apply.](images/federation.en.svg)
 
 Long-lived Access Keys and Secret Access Keys are not stored in GitHub Secrets. The GitHub Actions `configure-aws-credentials` action exchanges the OIDC token with STS and receives credentials that are valid only during the job.
 

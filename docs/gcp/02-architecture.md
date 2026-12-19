@@ -2,9 +2,9 @@
 
 ## 構成図
 
-![GCP AI Infrastructure Validationの詳細構成図](images/gcp-architecture.png)
+![GCPの公開入口から2ゾーンの非公開VMへ。パッケージ取得はCloud NATを経由。監視・認証・Stateの経路は下段。](images/architecture.ja.svg)
 
-この図は、Webリクエスト、VMのpackage取得、監視・制御通信を色分けし、Terraformの配信経路とRemote Stateまで含めた検証時の全体構成です。図中のCIDRやサイズはリポジトリ既定値であり、実Project ID、Public IP、Service Account、State Bucket名などの環境固有値は掲載していません。
+[検証時の詳細図を原寸で開く（PNG）](images/gcp-architecture.png)
 
 ### 通信と責任範囲
 
@@ -14,58 +14,6 @@
 - Cloud LoggingへLB access logとhealth-check transitionを保存し、Uptime Check、native metric、log-based metricを5つのAlert Policyで評価する。
 - GitHub ActionsはOIDCをWorkload Identity Federationへ交換し、PR用とApply用Service Accountを分離する。長期鍵は使用せず、StateはGCSのversioningとnative lockingで保護する。
 - 構築、HTTP 200、Monitoring、障害復旧、cleanupまで検証済みであり、現在クラウド上の検証リソースは削除済み。Terraformコードは再現用に残している。
-
-### 詳細Mermaid図
-
-```mermaid
-flowchart TB
-  client((Internet Client))
-
-  subgraph gcp["Google Cloud / Tokyo (asia-northeast1)"]
-    ip["Global External IPv4 Address"]
-    
-    subgraph LB["Global External Application Load Balancer"]
-      fwd["Global Forwarding Rule (:80)"]
-      proxy["Target HTTP Proxy"]
-      urlmap["URL Map"]
-      backend["Backend Service + HTTP Health Check"]
-    end
-
-    subgraph vpc["Custom Mode VPC Network"]
-      subgraph subnet["Regional Private Subnet (10.0.1.0/24)"]
-        mig["Regional MIG (Fixed 2 instances / EVEN spread)"]
-        vm1["VM Web #1 (Zone asia-northeast1-a)<br/>Ubuntu 24.04 + Nginx (No Ext IP)"]
-        vm2["VM Web #2 (Zone asia-northeast1-c)<br/>Ubuntu 24.04 + Nginx (No Ext IP)"]
-        nat["Cloud Router + Cloud NAT<br/>(Egress TCP 80/443 only)"]
-      end
-      
-      fw_in["Firewall: Allow GFE & Health Check<br/>130.211.0.0/22, 35.191.0.0/16 (TCP 80)"]
-      fw_eg["Firewall: Egress Allow TCP 80/443 only"]
-    end
-
-    logs["Cloud Logging (_Default bucket)<br/>LB Access Logs & Health Transitions"]
-    monitor["Cloud Monitoring<br/>Uptime Check + 5 Alert Policies + 1 Log Metric"]
-    state["GCS Remote State Bucket<br/>(Uniform Access + Native Backend Lock)"]
-    wif["Workload Identity Federation<br/>PR SA (Viewer) / Apply SA (Editor)"]
-  end
-
-  github["GitHub Actions Runner"]
-
-  client -->|"HTTP :80"| ip --> fwd --> proxy --> urlmap --> backend
-  backend -->|"TCP :80 (GFE CIDRs only)"| mig
-  mig --- vm1 & vm2
-  vm1 --> nat
-  vm2 --> nat
-  
-  backend -. "ヘルスチェック遷移 & アクセスログ" .-> logs
-  logs -. "log-based metric" .-> monitor
-  backend -. "HTTP 5xx & リクエスト数" .-> monitor
-  mig -. "MIG Size & CPUメトリクス" .-> monitor
-
-  github -->|"GitHub OIDC Token"| wif
-  wif --> state
-  wif -->|"Google Cloud APIs"| gcp
-```
 
 ## 通信ルールとファイアウォール境界
 

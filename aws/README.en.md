@@ -31,71 +31,13 @@ This directory contains the AWS-specific Terraform validation setup and executio
 
 ## Validation Lifecycle Flow
 
-```mermaid
-flowchart LR
-    P1["Phase 1: Bootstrap<br/>(S3 & OIDC)"] --> P2["Phase 2: Core Infra<br/>(VPC, ALB, EC2)"]
-    P2 --> P3["Phase 3: State Migration<br/>(S3 Lockfile)"]
-    P3 --> P4["Phase 4: CI/CD Pipeline<br/>(GitHub OIDC)"]
-    P4 --> P5["Phase 5: Monitoring<br/>(CloudWatch & Logs)"]
-    P5 --> P6["Phase 6: Chaos Test<br/>(EC2 Failure)"]
-    P6 --> P7["Phase 7: Clean Destroy<br/>(0 Remaining)"]
-```
+![AWS checks from bootstrap, web deployment and state migration through CI/CD, monitoring, fault testing and teardown.](../docs/aws/images/lifecycle.en.svg)
 
 ## Architecture Diagram
 
-![Architecture diagram of the AWS validation environment](../docs/aws/images/aws-architecture.png)
+![AWS routes HTTP to two private VMs across zones. Packages use S3 Gateway Endpoint. Monitoring, identity and state paths appear below.](../docs/aws/images/architecture.en.svg)
 
-```mermaid
-flowchart TB
-    User((Client))
-
-    subgraph GitHub["GitHub Ecosystem"]
-        GHA["GitHub Actions<br/>(PR Plan / Main Apply)"]
-    end
-
-    subgraph AWS["AWS / ap-northeast-1 (Tokyo)"]
-        subgraph Bootstrap["Bootstrap & CI/CD"]
-            OIDC["IAM OIDC Provider<br/>& CI Role"]
-            StateS3["S3 Remote State<br/>(use_lockfile = true)"]
-        end
-
-        subgraph VPC["Custom VPC"]
-            IGW["Internet Gateway"]
-
-            subgraph Public["Public Subnets (2 AZs)"]
-                ALB["Application Load Balancer<br/>HTTP :80"]
-            end
-
-            subgraph Private["Private Subnets (2 AZs)"]
-                EC2_1["EC2 Web #1<br/>AL2023 + Nginx (No Public IP)"]
-                EC2_2["EC2 Web #2<br/>AL2023 + Nginx (No Public IP)"]
-            end
-
-            S3EP["S3 Gateway Endpoint<br/>(Amazon Linux Package Repo)"]
-        end
-
-        subgraph Observability["Monitoring & Logging"]
-            CW["CloudWatch Alarms (7 alarms)<br/>- HealthyHostCount<br/>- UnHealthyHostCount<br/>- Target/ELB 5xx<br/>- CPUUtilization<br/>- StatusCheckFailed"]
-            LogS3["S3 Access Logs Bucket<br/>(14-day lifecycle)"]
-        end
-    end
-
-    User -->|"HTTP :80"| ALB
-    IGW --- ALB
-    ALB -->|"HTTP :80 (ALB SG only)"| EC2_1
-    ALB -->|"HTTP :80 (ALB SG only)"| EC2_2
-    EC2_1 -->|"HTTPS :443 (S3 Prefix List)"| S3EP
-    EC2_2 -->|"HTTPS :443 (S3 Prefix List)"| S3EP
-
-    ALB -. Access Logs .-> LogS3
-    ALB -. Metrics .-> CW
-    EC2_1 -. Metrics .-> CW
-    EC2_2 -. Metrics .-> CW
-
-    GHA -->|"OIDC JWT (STS)"| OIDC
-    OIDC --> StateS3
-    OIDC -->|"Terraform IaC"| VPC
-```
+[Open the original full-resolution diagram (PNG)](../docs/aws/images/aws-architecture.png)
 
 For details on the components and design decisions, see [Architecture](../docs/aws/02-architecture.en.md).
 
@@ -103,13 +45,13 @@ For details on the components and design decisions, see [Architecture](../docs/a
 
 ### Quantitative Metrics
 
-| Metric | Actual value / status | Visual indicator |
-|---|---|---|
-| **Overall score** | **93 / 100** | `█████████░ 93%` |
-| **HTTP 200 availability** | No outage during the failure test | `██████████ 100%` |
-| **Complete deletion of Root resources** | 39 / 39 deleted | `██████████ 100%` |
-| **Complete deletion of Bootstrap** | 9 / 9 deleted | `██████████ 100%` |
-| **Remaining resources in the environment** | 0 | `░░░░░░░░░░ 0` |
+| Metric | Actual value / status |
+|---|---|
+| **Overall score** | **93 / 100** |
+| **HTTP 200 availability** | No outage during the failure test |
+| **Complete deletion of Root resources** | 39 / 39 deleted |
+| **Complete deletion of Bootstrap** | 9 / 9 deleted |
+| **Remaining resources in the environment** | 0 |
 
 ### Status by Validation Item
 

@@ -6,41 +6,7 @@
 
 ## Authentication Design and CI/CD Flow
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as Developer
-    participant GH as GitHub Actions Runner
-    participant OIDC as GitHub OIDC Token Service
-    participant WIF as Workload Identity Pool / Provider
-    participant SA as Service Account (PR / Apply)
-    participant GCS as GCS Remote State Bucket
-    participant GCP as Google Cloud Resource APIs
-
-    Note over Dev,GH: On PR creation (terraform-pr.yml)
-    Dev->>GH: Open Pull Request
-    GH->>OIDC: Request ID Token (id-token: write)
-    OIDC-->>GH: Short-lived JWT (sub: repo:owner@id/repo@id:pull_request)
-    GH->>WIF: STS authentication request (JWT exchange)
-    WIF->>WIF: Verify attribute mapping & exact subject
-    WIF->>SA: Impersonate PR Service Account (roles/iam.workloadIdentityUser)
-    SA-->>GH: Short-lived GCP OAuth2 Access Token (Viewer permission)
-    GH->>GCS: Read State with -lock=false (roles/storage.objectViewer)
-    GH->>GCP: Read-only API calls (terraform plan)
-    GH-->>Dev: Show diff in PR comment
-
-    Note over Dev,GH: On merge to main (terraform-apply.yml)
-    Dev->>GH: Merge to main branch (Environment: terraform-production)
-    GH->>OIDC: Request ID Token
-    OIDC-->>GH: Short-lived JWT (sub: ...:environment:terraform-production)
-    GH->>WIF: STS authentication request
-    WIF->>SA: Impersonate Apply Service Account (CRUD permissions)
-    SA-->>GH: Short-lived GCP OAuth2 Access Token
-    GH->>GCS: Acquire GCS native exclusive lock
-    GH->>GCP: terraform apply (create / update resources)
-    GH->>GCS: Save updated tfstate & release lock
-    GH-->>Dev: Apply completion notification
-```
+![GCP exchanges a GitHub identity token for temporary credentials. The two paths show plan and apply.](images/federation.en.svg)
 
 - The Issuer is only `https://token.actions.githubusercontent.com`
 - The Provider condition fixes `repository_owner` and `repository`

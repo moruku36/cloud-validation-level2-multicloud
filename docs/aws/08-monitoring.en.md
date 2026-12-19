@@ -20,45 +20,7 @@ CloudWatch Agent, CloudWatch Logs, NAT Gateway, an additional IAM Role for EC2, 
 
 ## Monitoring Items and Alarm Conditions
 
-```mermaid
-flowchart LR
-    subgraph Targets["Monitoring data sources"]
-        ALB["Application Load Balancer"]
-        TG["Target Group (EC2 x2)"]
-        EC2["EC2 Instances (Web#1 / Web#2)"]
-    end
-
-    subgraph Metrics["CloudWatch metrics"]
-        M1["HealthyHostCount"]
-        M2["UnHealthyHostCount"]
-        M3["HTTPCode_Target_5XX_Count<br/>+ HTTPCode_ELB_5XX_Count"]
-        M4["CPUUtilization (per EC2)"]
-        M5["StatusCheckFailed (per EC2)"]
-    end
-
-    subgraph Alarms["CloudWatch alarms (7 in total)"]
-        A1["Web service down alarm<br/>(less than 1 x 2 times)"]
-        A2["Backend anomaly alarm<br/>(1 or more x 2 times)"]
-        A3["HTTP 5xx spike alarm<br/>(total of 5 or more / 5 min)"]
-        A4["High CPU alarm x2<br/>(>80% x 3 times)"]
-        A5["StatusCheck anomaly alarm x2<br/>(>=1 or missing x 2 times)"]
-    end
-
-    subgraph Logs["Log storage"]
-        S3Log["S3 Access Logs Bucket<br/>(14-day lifecycle)"]
-    end
-
-    TG --> M1 & M2
-    ALB --> M3
-    EC2 --> M4 & M5
-    ALB -.->|"Access logs"| S3Log
-
-    M1 --> A1
-    M2 --> A2
-    M3 --> A3
-    M4 --> A4
-    M5 --> A5
-```
+![AWS monitoring sources, signals and alert conditions, read from left to right.](images/monitoring.en.svg)
 
 | Purpose | CloudWatch metric | Condition | Rationale |
 | --- | --- | --- | --- |
@@ -127,41 +89,7 @@ We tried to add a read-only inline policy for verification only, but it could no
 
 ## Failure Test Results
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Tester as Tester (AI/Human)
-    participant ALB as Application Load Balancer
-    participant EC2A as EC2 Web #1 (Target A)
-    participant EC2B as EC2 Web #2 (Target B)
-    participant CW as CloudWatch (StatusCheck / Unhealthy)
-    actor Client as External client (curl)
-
-    Note over EC2A,EC2B: Normal operation phase (both sides running)
-    Client->>ALB: HTTP GET /
-    ALB->>EC2A: Normal routing
-    ALB-->>Client: HTTP 200 OK (Traffic distributed)
-
-    Note over Tester,EC2A: Fault injection (deliberately stop EC2 Web #1)
-    Tester->>EC2A: ec2 stop-instances
-    EC2A-->>EC2A: Instance stops
-    EC2A-.->|Metric missing / StatusCheck failure| CW
-    CW-->>CW: StatusCheckFailed alarm fires (ALARM)
-    ALB-->>ALB: Exclude Target A as unused
-
-    Note over Client,ALB: Service continuity check
-    Client->>ALB: HTTP GET /
-    ALB->>EC2B: Automatically consolidate to the healthy Target B
-    ALB-->>Client: HTTP 200 OK (continued without downtime)
-
-    Note over Tester,EC2A: Recovery phase (restart EC2)
-    Tester->>EC2A: ec2 start-instances
-    EC2A-->>EC2A: Nginx starts & initialization completes
-    ALB->>EC2A: Health Check (HTTP :80)
-    EC2A-->>ALB: 200 OK
-    ALB-->>ALB: Target A returns to healthy
-    CW-->>CW: StatusCheckFailed alarm clears (OK)
-```
+![AWS · EC2 stop and unhealthy target tests. No unhealthy-target alarm fired. Restart restored both targets. Deregister port 81 and let it drain. Two healthy targets, alarm OK.](images/recovery.en.svg)
 
 After explicit human approval, we tested backend anomaly detection with the healthy port 80 Targets left in place.
 

@@ -44,7 +44,7 @@ Saved plans can contain sensitive data. Limit access and retention, publishing o
 
 ## 3. What the fault tests measured
 
-- **[AWS](aws/08-monitoring.en.md)** recorded an `unused` target after stopping EC2. The unhealthy-target alarm stayed quiet. The record does not show a repeat stop after adding StatusCheck alarms. Treat that alarm sequence in the diagram as expected behavior. The observed alarm and recovery came from a separate test that registered unused port 81 while both normal targets remained healthy.
+- **[AWS](aws/08-monitoring.en.md)** recorded an `unused` target after stopping EC2. The unhealthy-target alarm stayed quiet. The record does not show a repeat stop after adding StatusCheck alarms. The [original diagram](https://github.com/moruku36/cloud-validation-level2-multicloud/blob/89b96f071863206c06863dc312e1b529eb85848f/docs/aws/08-monitoring.en.md#L130) shows the expected alarm sequence. The observed alarm and recovery came from a separate test that registered unused port 81 while both normal targets remained healthy.
 - **[Azure](azure/08-monitoring.en.md)** recorded an unhealthy backend and HTTP 200 after deallocating one VM. Health returned after restart. Probe decisions and monitoring evaluation windows ran on different schedules.
 - **[GCP](gcp/08-monitoring.en.md)** recorded a capacity incident and recovery after changing the MIG target size from 2 to 1 and back to 2. Automatic repair after application failure with the target held at two remains unverified. [How MIG autohealing works](https://docs.cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs)
 

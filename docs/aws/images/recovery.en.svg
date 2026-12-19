@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="551" viewBox="0 0 860 551" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">AWS · EC2 stop and unhealthy target tests</title>
+  <desc id="desc">AWS · EC2 stop and unhealthy target tests. No unhealthy-target alarm fired. Restart restored both targets. Deregister port 81 and let it drain. Two healthy targets, alarm OK.</desc>
+  <rect x="0" y="0" width="860" height="551" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#fff0d9" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#914600" text-anchor="middle">AWS</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">EC2 stop and unhealthy target tests</text>
+  <circle cx="48" cy="103" r="18" fill="#914600"/>
+  <text x="48" y="109" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="84" y="76" width="754" height="55" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="99" y="110" font-size="18" font-weight="700" fill="#914600">Test 1 · Stop one VM</text>
+  <text x="321" y="110" font-size="16" font-weight="400" fill="#182f49">The target became unused. The other instance returned HTTP 200.</text>
+  <path d="M48 123 L48 139 m-6 -7 l6 7 6 -7" fill="none" stroke="#914600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="169" r="18" fill="#914600"/>
+  <text x="48" y="175" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <rect x="84" y="142" width="754" height="55" rx="10" fill="#ffffff" stroke="none"/>
+  <text x="99" y="176" font-size="18" font-weight="700" fill="#914600">Detection gap</text>
+  <text x="321" y="176" font-size="17" font-weight="400" fill="#182f49">No unhealthy-target alarm fired. Restart restored both targets.</text>
+  <path d="M48 189 L48 205 m-6 -7 l6 7 6 -7" fill="none" stroke="#914600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="235" r="18" fill="#914600"/>
+  <text x="48" y="241" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="84" y="208" width="754" height="55" rx="10" fill="#ffffff" stroke="none"/>
+  <text x="99" y="242" font-size="18" font-weight="700" fill="#914600">Add status alarms</text>
+  <text x="321" y="242" font-size="16" font-weight="400" fill="#182f49">StatusCheckFailed was added. A repeat stop remains unverified.</text>
+  <circle cx="48" cy="301" r="18" fill="#914600"/>
+  <text x="48" y="307" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="84" y="274" width="754" height="55" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="99" y="308" font-size="18" font-weight="700" fill="#914600">Test 2 · Add port 81</text>
+  <text x="321" y="308" font-size="17" font-weight="400" fill="#182f49">Register an unused port. Both port 80 targets stay healthy.</text>
+  <path d="M48 321 L48 337 m-6 -7 l6 7 6 -7" fill="none" stroke="#914600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="367" r="18" fill="#914600"/>
+  <text x="48" y="373" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <rect x="84" y="340" width="754" height="55" rx="10" fill="#ffffff" stroke="none"/>
+  <text x="99" y="374" font-size="18" font-weight="700" fill="#914600">Detect failure</text>
+  <text x="321" y="374" font-size="17" font-weight="400" fill="#182f49">The test target became unhealthy. ALARM followed two periods.</text>
+  <path d="M48 387 L48 403 m-6 -7 l6 7 6 -7" fill="none" stroke="#914600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="433" r="18" fill="#914600"/>
+  <text x="48" y="439" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="84" y="406" width="754" height="55" rx="10" fill="#ffffff" stroke="none"/>
+  <text x="99" y="440" font-size="18" font-weight="700" fill="#914600">Remove test target</text>
+  <text x="321" y="440" font-size="16" font-weight="400" fill="#182f49">Deregister port 81 and let it drain. Two healthy targets, alarm OK.</text>
+  <rect x="22" y="483" width="816" height="48" rx="9" fill="#fff0d9" stroke="none"/>
+  <text x="430" y="514" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">The final plan was clean. Only the port 81 test confirmed an alarm.</text>
+</svg>

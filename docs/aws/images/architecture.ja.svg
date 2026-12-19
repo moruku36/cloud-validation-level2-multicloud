@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="662" viewBox="0 0 860 662" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">AWS · 公開入口と非公開のWeb基盤</title>
+  <desc id="desc">AWSの公開入口から2ゾーンの非公開VMへ。パッケージ取得はS3 Gateway Endpointを経由。監視・認証・Stateの経路は下段。</desc>
+  <rect x="0" y="0" width="860" height="662" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#fff0d9" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#914600" text-anchor="middle">AWS</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">公開入口と非公開のWeb基盤</text>
+  <rect x="22" y="77" width="816" height="82" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <rect x="35" y="90" width="148" height="56" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="109" y="113" font-size="17" font-weight="700" fill="#914600" text-anchor="middle">利用者</text>
+  <text x="109" y="135" font-size="17" font-weight="400" fill="#914600" text-anchor="middle">HTTP :80</text>
+  <path d="M193 118 L222 118 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="530" y="110" font-size="21" font-weight="700" fill="#182f49" text-anchor="middle">Application Load Balancer</text>
+  <text x="530" y="137" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Internet Gateway経由  ·  2つの公開サブネット</text>
+  <path d="M430 159 V178 M225 178 H635" fill="none" stroke="#526d87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M225 178 L225 198 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M635 178 L635 198 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="207" width="816" height="156" rx="10" fill="#fff0d9" stroke="#db9d4d"/>
+  <text x="430" y="236" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">ALBのセキュリティグループからのみHTTP 80を許可</text>
+  <rect x="38" y="250" width="384" height="72" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="230" y="281" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">EC2  ·  ap-northeast-1a</text>
+  <text x="230" y="307" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Amazon Linux 2023  /  Nginx</text>
+  <rect x="438" y="250" width="384" height="72" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="630" y="281" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">EC2  ·  ap-northeast-1c</text>
+  <text x="630" y="307" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Amazon Linux 2023  /  Nginx</text>
+  <text x="430" y="348" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">両VMともパブリックIPなし  ·  インターネットからのSSHは禁止</text>
+  <path d="M430 363 L430 385 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="394" width="816" height="75" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="39" y="425" font-size="18" font-weight="700" fill="#914600">パッケージ取得</text>
+  <text x="39" y="450" font-size="16" font-weight="400" fill="#354f68">VMからの送信</text>
+  <path d="M245 431 L277 431 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="557" y="425" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">S3 Gateway Endpoint</text>
+  <text x="557" y="451" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">S3プレフィックス宛のHTTPS 443  ·  NATなし</text>
+  <text x="26" y="507" font-size="18" font-weight="700" fill="#914600">監視とログ</text>
+  <text x="191" y="507" font-size="18" font-weight="400" fill="#182f49">CloudWatch 7件  ·  ALBログはS3に14日保存</text>
+  <path d="M23 529 H837" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="26" y="562" font-size="19" font-weight="700" fill="#914600">デプロイとState管理</text>
+  <rect x="22" y="580" width="211" height="64" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="127.5" y="607" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">GitHub Actions</text>
+  <text x="127.5" y="633" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">OIDC</text>
+  <path d="M240 612 L265 612 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="272" y="580" width="310" height="64" rx="10" fill="#fff0d9" stroke="#db9d4d"/>
+  <text x="427" y="607" font-size="20" font-weight="700" fill="#914600" text-anchor="middle">AWS STS  /  IAM role</text>
+  <text x="427" y="633" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">一時認証でAPIを操作</text>
+  <path d="M589 612 L614 612 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="621" y="580" width="217" height="64" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="729.5" y="607" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">リモートState</text>
+  <text x="729.5" y="633" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">S3  ·  .tflock</text>
+</svg>

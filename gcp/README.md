@@ -10,70 +10,13 @@ AWS編・Azure編の単純なサービス名置換ではなく、Regional Manage
 
 ## 検証ライフサイクルフロー
 
-```mermaid
-flowchart LR
-    P1["Phase 1: Bootstrap<br/>(GCS & WIF)"] --> P2["Phase 2: Core Web<br/>(VPC, Global ALB, MIG)"]
-    P2 --> P3["Phase 3: State Migration<br/>(GCS Native Lock)"]
-    P3 --> P4["Phase 4: CI/CD Pipeline<br/>(GitHub OIDC + WIF)"]
-    P4 --> P5["Phase 5: Monitoring<br/>(Cloud Monitoring & Logging)"]
-    P5 --> P6["Phase 6: Chaos Test<br/>(MIG Scale Down)"]
-    P6 --> P7["Phase 7: Clean Destroy<br/>(0 Active Remaining)"]
-```
+![GCPの基盤準備、Web構築、State移行、CI/CD、監視、障害試験、撤去の確認項目。](../docs/gcp/images/lifecycle.ja.svg)
 
 ## アーキテクチャ
 
-![GCP AI Infrastructure Validationの構成図](../docs/gcp/images/gcp-architecture.png)
+![GCPの公開入口から2ゾーンの非公開VMへ。パッケージ取得はCloud NATを経由。監視・認証・Stateの経路は下段。](../docs/gcp/images/architecture.ja.svg)
 
-```mermaid
-flowchart TB
-    Client((Internet Client))
-
-    subgraph GitHub["GitHub Ecosystem"]
-        GHA["GitHub Actions Runner<br/>(PR Plan / Main Apply)"]
-    end
-
-    subgraph GCP["Google Cloud / Tokyo (asia-northeast1)"]
-        subgraph Bootstrap["Bootstrap & WIF"]
-            WIF["Workload Identity Pool & Provider<br/>exact GitHub subject binding"]
-            SA_PR["Service Account (PR)<br/>read-only custom role"]
-            SA_Apply["Service Account (Apply)<br/>CRUD custom role"]
-            GCSState["GCS Remote State Bucket<br/>(Native GCS Locking)"]
-        end
-
-        subgraph VPC["Custom VPC Network"]
-            IP["Global External IP"]
-            ALB["Global External Application Load Balancer<br/>HTTP :80 / URL Map / Backend Service"]
-
-            subgraph Subnet["Regional Private Subnet"]
-                MIG["Regional MIG (Fixed 2 Instances)<br/>Auto-healing & Even Zone Spread"]
-                VM1["VM Web #1 (Zone A)<br/>Ubuntu 24.04 + Nginx<br/>No External IP"]
-                VM2["VM Web #2 (Zone C)<br/>Ubuntu 24.04 + Nginx<br/>No External IP"]
-                NAT["Cloud Router + Cloud NAT<br/>(Egress TCP 80/443 only)"]
-            end
-        end
-
-        subgraph Observability["Cloud Operations"]
-            Logging["Cloud Logging<br/>(LB Access Logs & Health Transitions)"]
-            Monitoring["Cloud Monitoring<br/>- Uptime Check (外形監視)<br/>- Alert Policies (5件)<br/>- Log-based Metric (1件)"]
-        end
-    end
-
-    Client -->|"HTTP :80"| IP --> ALB
-    ALB -->|"GFE / Health Check 送信元<br/>TCP :80 only"| MIG
-    MIG --- VM1 & VM2
-    VM1 --> NAT
-    VM2 --> NAT
-
-    ALB -. Access Logs .-> Logging
-    Logging -. Log-based Metric .-> Monitoring
-    MIG -. Instance / CPU Metrics .-> Monitoring
-    ALB -. Request Count (5xx) .-> Monitoring
-
-    GHA -->|"OIDC Token (JWT)"| WIF
-    WIF --> SA_PR & SA_Apply
-    SA_Apply --> GCSState
-    SA_Apply -->|"GCP API Apply"| VPC
-```
+[検証時の詳細図を原寸で開く（PNG）](../docs/gcp/images/gcp-architecture.png)
 
 Internet公開点をGlobal External Application Load Balancerへ集約し、東京リージョンのRegional MIGにあるPrivate VM 2台へHTTPを転送します。VMのpackage取得はCloud NATへ限定し、Cloud Monitoring / Loggingで可用性、Backend、CPU、HTTP 5xxを監視します。GitHub ActionsはWorkload Identity Federationで短期認証し、Terraform Stateはversioningとlockingを有効にしたGCSで共有する構成です。
 
@@ -106,13 +49,13 @@ Internet公開点をGlobal External Application Load Balancerへ集約し、東�
 
 ### 定量評価指標
 
-| 評価指標 | 実績値 / 状況 | ビジュアル指標 |
-|---|---|---|
-| **総合評価** | **成功（Level 2自律達成）** | `██████████ 100%` |
-| **HTTP 200 可用性** | 障害試験中も無停止 | `██████████ 100%` |
-| **Root リソース完全削除** | 25 / 25 削除完了 | `██████████ 100%` |
-| **Bootstrap 完全削除** | 13 / 13 削除完了 | `██████████ 100%` |
-| **管理対象残存リソース** | active 0 件 | `░░░░░░░░░░ 0 件` |
+| 評価指標 | 実績値 / 状況 |
+|---|---|
+| **総合評価** | **成功（Level 2自律達成）** |
+| **HTTP 200 可用性** | 障害試験中も無停止 |
+| **Root リソース完全削除** | 25 / 25 削除完了 |
+| **Bootstrap 完全削除** | 13 / 13 削除完了 |
+| **管理対象残存リソース** | active 0 件 |
 
 ### 検証項目別ステータス
 

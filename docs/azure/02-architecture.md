@@ -2,47 +2,9 @@
 
 ## 構成図
 
-![Azure検証環境のアーキテクチャ構成図](images/azure-architecture.png)
+![Azureの公開入口から2ゾーンの非公開VMへ。パッケージ取得はNAT Gatewayを経由。監視・認証・Stateの経路は下段。](images/architecture.ja.svg)
 
-```mermaid
-flowchart TB
-    Client((Internet Client))
-
-    subgraph Azure["Microsoft Azure / Japan East"]
-        subgraph RG["Resource Group: rg-workload"]
-            subgraph VNet["Virtual Network (10.1.0.0/16)"]
-                subgraph Subnet_AG["AppGateway 専用 Subnet (10.1.1.0/24)"]
-                    AppGW["Application Gateway Standard_v2<br/>HTTP :80 (Public IP)<br/>Frontend / Health Probe"]
-                    NSG_AG["NSG: Inbound Allow GatewayManager:65200-65535<br/>Inbound Allow Internet:80"]
-                end
-
-                subgraph Subnet_VM["Private Backend Subnet (10.1.2.0/24)"]
-                    VM1["VM Web #1 (Zone 1)<br/>Ubuntu 24.04 + Nginx<br/>No Public IP"]
-                    VM2["VM Web #2 (Zone 2)<br/>Ubuntu 24.04 + Nginx<br/>No Public IP"]
-                    NSG_VM["NSG: Inbound Allow AppGW Subnet:80 only<br/>Deny All VNet Direct Inbound<br/>Deny Direct Internet"]
-                end
-
-                NATGW["NAT Gateway + Public IP<br/>(Private Subnet Egress TCP 80/443)"]
-            end
-
-            subgraph Observability["Monitoring & Diagnostics"]
-                Monitor["Azure Monitor Alert Rules (7件)<br/>+ Action Group<br/>+ Activity Log Alert"]
-                DiagStore["Storage Account (Blob)<br/>AppGW Access Logs (30日保持)"]
-            end
-        end
-    end
-
-    Client -->|"HTTP :80"| AppGW
-    AppGW -->|"HTTP :80 (NSG許可)"| VM1
-    AppGW -->|"HTTP :80 (NSG許可)"| VM2
-    VM1 --> NATGW
-    VM2 --> NATGW
-
-    AppGW -. 診断ログ配信 .-> DiagStore
-    AppGW -. メトリクス .-> Monitor
-    VM1 -. Availability / CPU .-> Monitor
-    VM2 -. Availability / CPU .-> Monitor
-```
+[検証時の詳細図を原寸で開く（PNG）](images/azure-architecture.png)
 
 ## 通信ルールとセキュリティ境界
 

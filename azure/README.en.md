@@ -16,15 +16,7 @@ Rather than simply substituting service names from the AWS edition, this record 
 
 ## Validation Lifecycle Flow
 
-```mermaid
-flowchart LR
-    P1["Phase 1: Bootstrap<br/>(Blob State & Entra ID)"] --> P2["Phase 2: Core Web<br/>(VNet, AppGW, VMs, NAT)"]
-    P2 --> P3["Phase 3: State Migration<br/>(Blob Lease Lock)"]
-    P3 --> P4["Phase 4: CI/CD Pipeline<br/>(GitHub OIDC + Entra)"]
-    P4 --> P5["Phase 5: Monitoring<br/>(Azure Monitor & Alerts)"]
-    P5 --> P6["Phase 6: Chaos Test<br/>(VM Deallocate)"]
-    P6 --> P7["Phase 7: Clean Destroy<br/>(0 Remaining)"]
-```
+![Azure checks from bootstrap, web deployment and state migration through CI/CD, monitoring, fault testing and teardown.](../docs/azure/images/lifecycle.en.svg)
 
 ## Architecture Overview
 
@@ -37,62 +29,9 @@ flowchart LR
 - State: Local State for the initial build, migrated to Azure Blob in a later phase
 - Monitoring / CI/CD: added in stages after basic connectivity was confirmed
 
-![Architecture diagram of the Azure validation environment](../docs/azure/images/azure-architecture.png)
+![Azure routes HTTP to two private VMs across zones. Packages use NAT Gateway. Monitoring, identity and state paths appear below.](../docs/azure/images/architecture.en.svg)
 
-```mermaid
-flowchart TB
-    Client((Internet Client))
-
-    subgraph GitHub["GitHub Ecosystem"]
-        GHA["GitHub Actions Runner<br/>(PR Plan / Main Apply)"]
-    end
-
-    subgraph Azure["Microsoft Azure / Japan East"]
-        subgraph Bootstrap["Bootstrap & ID Federation"]
-            Entra["Microsoft Entra ID<br/>Federated Identity Credential"]
-            MI_PR["Managed Identity (PR)<br/>Reader + Blob Data Reader"]
-            MI_Apply["Managed Identity (Apply)<br/>Contributor + Blob Data Contributor"]
-            BlobState["Azure Blob Storage<br/>(Blob Lease Locking)"]
-        end
-
-        subgraph RG["Resource Group: rg-workload"]
-            subgraph VNet["Virtual Network (10.1.0.0/16)"]
-                subgraph Subnet_AG["AppGateway Subnet (10.1.1.0/24)"]
-                    AppGW["Application Gateway Standard_v2<br/>HTTP :80 (Public IP)"]
-                end
-
-                subgraph Subnet_VM["Private Backend Subnet (10.1.2.0/24)"]
-                    VM1["VM Web #1 (Zone 1)<br/>Ubuntu 24.04 + Nginx<br/>No Public IP"]
-                    VM2["VM Web #2 (Zone 2)<br/>Ubuntu 24.04 + Nginx<br/>No Public IP"]
-                    NSG["NSG: Inbound Allow AppGW Subnet:80 only<br/>Deny All Direct Internet"]
-                end
-
-                NATGW["NAT Gateway + Public IP<br/>(Egress TCP 80/443 only)"]
-            end
-
-            subgraph Observability["Monitoring & Diagnostics"]
-                Monitor["Azure Monitor Alerts (7 rules)<br/>+ Activity Log Alert<br/>+ Action Group"]
-                DiagStore["Storage Account<br/>AppGW Access Logs (30d Lifecycle)"]
-            end
-        end
-    end
-
-    Client -->|"HTTP :80"| AppGW
-    AppGW -->|"HTTP :80 (allowed by NSG)"| VM1
-    AppGW -->|"HTTP :80 (allowed by NSG)"| VM2
-    VM1 --> NATGW
-    VM2 --> NATGW
-
-    AppGW -. diagnostic log delivery .-> DiagStore
-    AppGW -. metrics .-> Monitor
-    VM1 -. metrics/Availability .-> Monitor
-    VM2 -. metrics/Availability .-> Monitor
-
-    GHA -->|"OIDC (api://AzureADTokenExchange)"| Entra
-    Entra --> MI_PR & MI_Apply
-    MI_Apply --> BlobState
-    MI_Apply -->|"ARM IaC Apply"| RG
-```
+[Open the original full-resolution diagram (PNG)](../docs/azure/images/azure-architecture.png)
 
 For details on the components and design decisions, see [Azure Architecture](../docs/azure/02-architecture.en.md).
 
@@ -100,13 +39,13 @@ For details on the components and design decisions, see [Azure Architecture](../
 
 ### Quantitative Metrics
 
-| Metric | Actual value / status | Visual indicator |
-|---|---|---|
-| **Overall evaluation** | **Success (Level 2 autonomous achievement)** | `██████████ 100%` |
-| **HTTP 200 availability** | No downtime during failure testing | `██████████ 100%` |
-| **Complete deletion of root resources** | 41 / 41 deleted | `██████████ 100%` |
-| **Complete deletion of bootstrap** | 12 / 12 deleted | `██████████ 100%` |
-| **Remaining resources in the environment** | 0 | `░░░░░░░░░░ 0 remaining` |
+| Metric | Actual value / status |
+|---|---|
+| **Overall evaluation** | **Success (Level 2 autonomous achievement)** |
+| **HTTP 200 availability** | No downtime during failure testing |
+| **Complete deletion of root resources** | 41 / 41 deleted |
+| **Complete deletion of bootstrap** | 12 / 12 deleted |
+| **Remaining resources in the environment** | 0 |
 
 ### Status by Validation Item
 
