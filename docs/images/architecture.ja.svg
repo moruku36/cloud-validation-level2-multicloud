@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="486" viewBox="0 0 900 486" role="img" aria-labelledby="title desc">
+  <title id="title">HTTPリクエストの経路</title>
+  <desc id="desc">各社の公開ロードバランサーから異なるゾーンの非公開VM 2台へ転送。</desc>
+  <rect width="900" height="486" rx="16" fill="#f6f8fb"/>
+  <g font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif" fill="#172d44">
+    <text x="26" y="36" font-size="18" font-weight="700" fill="#172d44" text-anchor="start">クラウド</text>
+    <text x="184" y="36" font-size="18" font-weight="700" fill="#172d44" text-anchor="start">公開ロードバランサー</text>
+    <text x="596" y="36" font-size="18" font-weight="700" fill="#172d44" text-anchor="start">非公開のバックエンド</text>
+    <g transform="translate(0 56)">
+    <rect x="16" y="0" width="868" height="126" rx="12" fill="#ffffff" stroke="#d0dbe5"/>
+    <rect x="30" y="16" width="114" height="94" rx="10" fill="#fff1d9" stroke="none"/>
+    <text x="87" y="59" font-size="23" font-weight="700" fill="#934600" text-anchor="middle">AWS</text>
+    <text x="87" y="86" font-size="16" font-weight="600" fill="#934600" text-anchor="middle">HTTP :80</text>
+    <path d="M144 63 H173 M166 57 L173 63 L166 69" stroke="#526c83" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="186" y="57" font-size="20" font-weight="700" fill="#172d44" text-anchor="start">Application Load Balancer</text>
+    <text x="186" y="84" font-size="16" font-weight="400" fill="#3c536a" text-anchor="start">東京  ·  パブリックサブネット</text>
+    <path d="M493 63 H527 V36 H568 M527 63 V90 H568 M561 30 L568 36 L561 42 M561 84 L568 90 L561 96" stroke="#526c83" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="580" y="14" width="288" height="44" rx="10" fill="#fff1d9" stroke="none"/>
+    <text x="724" y="43" font-size="18" font-weight="600" fill="#934600" text-anchor="middle">EC2   /   ap-northeast-1a</text>
+    <rect x="580" y="68" width="288" height="44" rx="10" fill="#fff1d9" stroke="none"/>
+    <text x="724" y="97" font-size="18" font-weight="600" fill="#934600" text-anchor="middle">EC2   /   ap-northeast-1c</text>
+    </g>
+    <g transform="translate(0 196)">
+    <rect x="16" y="0" width="868" height="126" rx="12" fill="#ffffff" stroke="#d0dbe5"/>
+    <rect x="30" y="16" width="114" height="94" rx="10" fill="#e1f1ff" stroke="none"/>
+    <text x="87" y="59" font-size="23" font-weight="700" fill="#0c5684" text-anchor="middle">Azure</text>
+    <text x="87" y="86" font-size="16" font-weight="600" fill="#0c5684" text-anchor="middle">HTTP :80</text>
+    <path d="M144 63 H173 M166 57 L173 63 L166 69" stroke="#526c83" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="186" y="57" font-size="20" font-weight="700" fill="#172d44" text-anchor="start">Application Gateway v2</text>
+    <text x="186" y="84" font-size="16" font-weight="400" fill="#3c536a" text-anchor="start">東日本  ·  専用サブネット</text>
+    <path d="M493 63 H527 V36 H568 M527 63 V90 H568 M561 30 L568 36 L561 42 M561 84 L568 90 L561 96" stroke="#526c83" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="580" y="14" width="288" height="44" rx="10" fill="#e1f1ff" stroke="none"/>
+    <text x="724" y="43" font-size="18" font-weight="600" fill="#0c5684" text-anchor="middle">Linux VM   /   Zone 1</text>
+    <rect x="580" y="68" width="288" height="44" rx="10" fill="#e1f1ff" stroke="none"/>
+    <text x="724" y="97" font-size="18" font-weight="600" fill="#0c5684" text-anchor="middle">Linux VM   /   Zone 2</text>
+    </g>
+    <g transform="translate(0 336)">
+    <rect x="16" y="0" width="868" height="126" rx="12" fill="#ffffff" stroke="#d0dbe5"/>
+    <rect x="30" y="16" width="114" height="94" rx="10" fill="#ffe9e4" stroke="none"/>
+    <text x="87" y="59" font-size="23" font-weight="700" fill="#923b38" text-anchor="middle">GCP</text>
+    <text x="87" y="86" font-size="16" font-weight="600" fill="#923b38" text-anchor="middle">HTTP :80</text>
+    <path d="M144 63 H173 M166 57 L173 63 L166 69" stroke="#526c83" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="186" y="57" font-size="20" font-weight="700" fill="#172d44" text-anchor="start">Global External ALB</text>
+    <text x="186" y="84" font-size="16" font-weight="400" fill="#3c536a" text-anchor="start">グローバルIP  ·  東京のMIG</text>
+    <path d="M493 63 H527 V36 H568 M527 63 V90 H568 M561 30 L568 36 L561 42 M561 84 L568 90 L561 96" stroke="#526c83" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="580" y="14" width="288" height="44" rx="10" fill="#ffe9e4" stroke="none"/>
+    <text x="724" y="43" font-size="18" font-weight="600" fill="#923b38" text-anchor="middle">VM   /   asia-northeast1-a</text>
+    <rect x="580" y="68" width="288" height="44" rx="10" fill="#ffe9e4" stroke="none"/>
+    <text x="724" y="97" font-size="18" font-weight="600" fill="#923b38" text-anchor="middle">VM   /   asia-northeast1-c</text>
+    </g>
+  </g>
+</svg>

@@ -1,53 +1,29 @@
-# Level 2 Multi-cloud Terraform Validation
+# Level 2 マルチクラウド検証
 
-[English](README.md) | [日本語](README.ja.md)
+**日本語** · [English](README.md)
 
-AWS、Azure、Google CloudでAI主導のTerraformライフサイクルを比較する統合リポジトリです。各クラウドの実装、証跡、最終レポートをまとめています。
+人間が要件・権限・承認条件を決め、CodexがAWS、Azure、Google Cloudで小規模なWeb基盤の構築から障害対応、撤去までを担当した実験です。
 
----
+**[実験の振り返りと次の検証案](docs/research-review.md)** · [3社の最終比較レポート](docs/final-report.md) · [Level 3の設計評価](https://github.com/moruku36/cloud-validation-level3-architect)
 
-# クラウドアーキテクチャ検証 LEVEL2（マルチクラウド IaC ライフサイクル統合）
-### Consolidated Level 2 Multi-Cloud Terraform Validation (AWS / Azure / GCP)
+[**AWS**](aws/README.md) · [**Azure**](azure/README.md) · [**Google Cloud**](gcp/README.md)
 
-<p align="center">
-  <b>AWS / Azure / GCP 3大クラウドにおける AI 主導 Terraform ライフサイクル検証の統合リポジトリ</b><br/>
-  <i>Consolidated repository evaluating autonomous AI-driven Terraform lifecycles across AWS, Azure, and Google Cloud.</i>
-</p>
-
-<p align="center">
-  <a href="docs/final-report.md"><b>📊 3社横断・最終比較レポート (Final Report)</b></a> │
-  <a href="aws/"><b>🟧 AWS</b></a> │
-  <a href="azure/"><b>🟦 Azure</b></a> │
-  <a href="gcp/"><b>🟥 GCP</b></a> │
-  <a href="https://github.com/moruku36/cloud-validation-level3-astra-light"><b>🚀 次段階: LEVEL3 検証</b></a>
-</p>
+> **2026年12月19日　研究レビュー**
+>
+> [Codex](https://github.com/codex)が実行記録と統合後のコードを照合し、構成図と工程図を改訂しました。3社で障害後の復旧と撤去を記録しています。統合版を再実行する前に、認証条件、必須入力、承認した計画の適用方法を確認する必要があります。
 
 ---
 
-## English Summary
-
-> **Objective & Scope**:  
-> This repository consolidates three sequential validations (AWS → Azure → GCP, with lessons carried forward) assessing how far AI (Codex) can implement, configure, test, and safely destroy a minimal, disposable cloud setup via Terraform across **AWS**, **Azure**, and **GCP**, under an overall design and safety boundaries set by a human. It is not a proof of production-grade operation.
->  
-> **Key Achievements (Level 2 Baseline)**:
-> - **Unified Spec**: High-availability web infrastructure (L7 Load Balancer + 2 Private VMs without direct public SSH) across multi-AZ/subnets.
-> - **End-to-End Lifecycle**: Automated bootstrapping (OIDC / Keyless Federation, Remote State), CI/CD pipelines (GitHub Actions), health monitoring, chaos injection (instance termination & failover), and clean destruction (0 lingering resources).
-> - **Progression to Level 3**: Findings from this Level 2 baseline directly led to [cloud-validation-level3-astra-light](https://github.com/moruku36/cloud-validation-level3-astra-light), where autonomous agents tackle ambiguous enterprise requirements and multi-cloud architectural evaluations.
-
----
-
-## 1. プロジェクト概要 (Japanese)
+## 1. プロジェクト概要
 
 > [!IMPORTANT]
-> **本リポジトリのステータスと利用方針**:  
-> 検証環境の実リソースはすべて Clean Destroy 済み（残存 0）です。本リポジトリは「検証記録・比較分析レポート」と「再現用 Terraform / CI 定義」を兼ねています。  
-> クローン後に実環境へ `apply` する場合は、各クラウドの `bootstrap/` による OIDC / Remote State の事前プロビジョニングと、GitHub Repository Variables / Secrets の再設定が必要です。
-
-本リポジトリは、**「AI / Codex にどこまでパブリッククラウドのインフラ実装・運用ライフサイクルを任せられるか」** を検証した、AWS・Azure・GCP 3環境の成果物を1つに統合したリポジトリです。
+> 当時の記録では、検証で管理した稼働リソースの残存は3社ともゼロです。再構築には各クラウドの `bootstrap/` とGitHubのVariables・Secretsの設定に加え、[再構築前の確認事項](docs/research-review.md)を参照してください。
 
 - **位置づけ (LEVEL2)**: 最小構成のWeb基盤（L7 LB + Private VM 2台）を対象に、BootstrapからCI/CD、監視、カオス試験、完全破棄（Clean Destroy）までを実機上で実証（※「LEVEL2」の定義は下記「資格区分と役割分担」を参照。業界標準規格ではありません）。
 - **使用AI環境**: OpenAI Codex / Google DeepMind Antigravity などの自律型AIエージェントによる検証。
-- **次工程 (LEVEL3)**: 本検証の知見を踏まえ、より高度で曖昧なビジネス要件から自律型AIが設計・評価する [cloud-validation-level3-astra-light](https://github.com/moruku36/cloud-validation-level3-astra-light) へと発展しています。
+- **次工程 (LEVEL3)**: 本検証の知見を踏まえ、より高度で曖昧なビジネス要件から自律型AIが設計・評価する [cloud-validation-level3-architect](https://github.com/moruku36/cloud-validation-level3-architect) へと発展しています。
+
+実験は短期間の小規模環境で行いました。TLS、WAF、運用担当者への通知、長期の可用性、データ移行、災害復旧は今後の検証課題です。
 
 ### 資格区分と役割分担（説明補足: 2026-10-14）
 
@@ -63,65 +39,15 @@ AWS、Azure、Google CloudでAI主導のTerraformライフサイクルを比較�
 
 各クラウドとも「インターネットから直接VMへSSH/接続させず、L7ロードバランサー配下のPrivate VM 2台でHTTP 200を応答する」同一の可用性・セキュリティ要件を満たす最小構成を採用しています。
 
-```mermaid
-flowchart TB
-    subgraph Client["外部クライアント"]
-        User((Web User))
-    end
-
-    subgraph AWS["1. AWS (個別EC2 & AZ分割Subnet)"]
-        ALB["Application Load Balancer<br/>(Public Subnets)"]
-        EC2_1["EC2 #1 (AZ-1a)<br/>Private Subnet"]
-        EC2_2["EC2 #2 (AZ-1c)<br/>Private Subnet"]
-        User -->|HTTP 80| ALB
-        ALB -->|HTTP 80| EC2_1
-        ALB -->|HTTP 80| EC2_2
-    end
-
-    subgraph Azure["2. Azure (専用Subnet AppGW & 個別Linux VM 2台)"]
-        AGW["Application Gateway v2<br/>(Dedicated Subnet)"]
-        VM1["VM Web #1 (Zone 1)<br/>Private Subnet"]
-        VM2["VM Web #2 (Zone 2)<br/>Private Subnet"]
-        User -->|HTTP 80| AGW
-        AGW -->|HTTP 80| VM1
-        AGW -->|HTTP 80| VM2
-    end
-
-    subgraph GCP["3. GCP (Global Ext ALB & MIG)"]
-        GCLB["External Application LB<br/>(Anycast IP + Proxy Subnet)"]
-        MIG["Managed Instance Group<br/>(Single Private Subnet x2)"]
-        User -->|HTTP 80| GCLB
-        GCLB -->|HTTP 80| MIG
-    end
-
-    style AWS fill:#FFF3E0,stroke:#FF9900,stroke-width:2px
-    style Azure fill:#E1F5FE,stroke:#00897B,stroke-width:2px
-    style GCP fill:#FBE9E7,stroke:#4285F4,stroke-width:2px
-```
+![各社の公開ロードバランサーがHTTP 80の通信を、異なるゾーンの非公開VM 2台に振り分ける。GCPはリージョンMIGで2台を管理。](docs/images/architecture.ja.svg)
 
 ---
 
 ## 3. 検証ライフサイクルフロー
 
-全クラウド共通で、以下の7フェーズを、人間が全体設計・承認・安全境界の維持を担い、Codexが具体的な実装と技術課題対応を担う形で完遂しました。
+7工程を確認項目ごとに整理しました。実際の構築順序はクラウドごとに異なります。人間が全体設計と承認を担い、Codexが実装と技術課題への対応を担当しました。
 
-```mermaid
-flowchart LR
-    P1["Phase 1: Bootstrap<br/>(Storage & OIDC)"] --> P2["Phase 2: Core Infra<br/>(Network, LB, Compute)"]
-    P2 --> P3["Phase 3: State Migration<br/>(Remote Lock)"]
-    P3 --> P4["Phase 4: CI/CD Pipeline<br/>(GitHub OIDC)"]
-    P4 --> P5["Phase 5: Monitoring<br/>(HealthCheck & Alarm)"]
-    P5 --> P6["Phase 6: Chaos Test<br/>(Instance Kill & Recovery)"]
-    P6 --> P7["Phase 7: Clean Destroy<br/>(Target Res: 0)"]
-
-    style P1 fill:#E8EAF6,stroke:#3F51B5
-    style P2 fill:#E8EAF6,stroke:#3F51B5
-    style P3 fill:#E8EAF6,stroke:#3F51B5
-    style P4 fill:#E8EAF6,stroke:#3F51B5
-    style P5 fill:#FFF8E1,stroke:#FFA000
-    style P6 fill:#FFEBEE,stroke:#E53935
-    style P7 fill:#E8F5E9,stroke:#43A047
-```
+![基盤準備、Web構築、State移行、CI/CD、監視、障害と復旧、撤去の7工程と確認項目。](docs/images/lifecycle.ja.svg)
 
 ---
 
@@ -133,10 +59,10 @@ flowchart LR
 | **コンピュート** | EC2 単体 x 2（AZ別配置） | Zone指定 Linux VM 2台（Zone 1 / 2） | Managed Instance Group (Regional, 2インスタンス) |
 | **踏み台 / 接続** | なし（ユーザーデータによるWeb起動） | なし（cloud-initによるWeb起動） | なし（startup-scriptによるWeb起動） |
 | **CI/CD 認証** | IAM OpenID Connect (OIDC) Role（単一Role） | Microsoft Entra Workload Identity（PR / Apply 分離） | Workload Identity Federation（PR / Apply SA 分離） |
-| **Remote State** | S3 Bucket + S3 Native Lockfile | Blob Storage + Lease Lock | Google Cloud Storage (Object Lock) |
+| **Remote State** | S3 Bucket + S3 Native Lockfile | Blob Storage + Lease Lock | GCS backend locking |
 | **監視** | CloudWatch Alarm (UnhealthyHostCount) + ALB Access Log | Application Gateway UnhealthyHostCount + Alert | Uptime Check + Metric Alert (Active Instances) |
-| **カオス試験** | 1台停止時の縮退・発報・復旧確認 | 1台 deallocate（停止）時の検知・HTTP 200維持・復旧確認 | MIG target size縮小（2→1→2台）時の縮退・自己修復確認 |
-| **Clean Destroy** | 39リソース削除、残存 0 | 全リソースグループ削除、残存 0 | 全リソース削除、残存 0 |
+| **障害試験** | EC2停止時は縮退を確認。別のポート81試験で発報・解消 | VM 1台の割り当て解除で異常検知。再起動で復旧 | MIGの目標台数を2→1→2に変更し、容量アラートと復旧を確認 |
+| **撤去した管理項目（root＋bootstrap）** | 39＋9件 | 41＋12件 | 25＋13件 |
 
 ---
 
@@ -154,6 +80,7 @@ cloud-validation-level2-multicloud/
 ├── README.md                          # 本ファイル（全体統合サマリー・ダイアグラム）
 ├── docs/                              # 技術ドキュメント
 │   ├── final-report.md                # 3社横断詳細比較・最終レポート
+│   ├── research-review.md             # 実験の振り返り・次の検証案（英語版 research-review.en.md）
 │   ├── aws/                           # AWS固有ドキュメント (01〜09, handoff)
 │   ├── azure/                         # Azure固有ドキュメント (01〜08)
 │   └── gcp/                           # GCP固有ドキュメント (01〜08)
@@ -255,5 +182,5 @@ CI/CD パイプラインを稼働させる場合、GitHub リポジトリの Var
 
 ## 10. 関連リポジトリ
 
-- **次段階 LEVEL3**: [cloud-validation-level3-astra-light](https://github.com/moruku36/cloud-validation-level3-astra-light)
+- **次段階 LEVEL3**: [cloud-validation-level3-architect](https://github.com/moruku36/cloud-validation-level3-architect)
   - 曖昧なビジネス要件から自律型AI（GPT-6 Astra Light）がアーキテクチャ選定・コスト見積・ペーパー評価を実施。

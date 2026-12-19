@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="492" viewBox="0 0 900 492" role="img" aria-labelledby="title desc">
+  <title id="title">検証の7工程と確認項目</title>
+  <desc id="desc">構築準備から撤去まで、工程ごとに確認した項目。</desc>
+  <rect width="900" height="492" rx="16" fill="#f6f8fb"/>
+  <g font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif" fill="#172d44">
+    <text x="85" y="35" font-size="18" font-weight="700" fill="#172d44" text-anchor="start">工程</text>
+    <text x="352" y="35" font-size="18" font-weight="700" fill="#172d44" text-anchor="start">確認項目</text>
+    <path d="M48 78 V452" stroke="#a0b3c4" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="48" cy="79" r="20" fill="#1d4d83"/>
+    <text x="48" y="86" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="85" y="86" font-size="21" font-weight="700" fill="#1d4d83" text-anchor="start">基盤の準備</text>
+    <text x="352" y="86" font-size="19" font-weight="400" fill="#172d44" text-anchor="start">Stateの保管先と短期認証を用意</text>
+    <path d="M84 110 H874" stroke="#ced9e3" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="48" cy="141" r="20" fill="#1d4d83"/>
+    <text x="48" y="148" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="85" y="148" font-size="21" font-weight="700" fill="#1d4d83" text-anchor="start">Web基盤の構築</text>
+    <text x="352" y="148" font-size="19" font-weight="400" fill="#172d44" text-anchor="start">LB経由のHTTP 200とVM 2台の正常性</text>
+    <path d="M84 172 H874" stroke="#ced9e3" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="48" cy="203" r="20" fill="#1d4d83"/>
+    <text x="48" y="210" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="85" y="210" font-size="21" font-weight="700" fill="#1d4d83" text-anchor="start">Stateの移行</text>
+    <text x="352" y="210" font-size="19" font-weight="400" fill="#172d44" text-anchor="start">移行前後で管理対象が一致し、差分がない</text>
+    <path d="M84 234 H874" stroke="#ced9e3" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="48" cy="265" r="20" fill="#1d4d83"/>
+    <text x="48" y="272" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="85" y="272" font-size="21" font-weight="700" fill="#1d4d83" text-anchor="start">CI/CD</text>
+    <text x="352" y="272" font-size="19" font-weight="400" fill="#172d44" text-anchor="start">GitHub Actionsから認証し、計画を確認</text>
+    <path d="M84 296 H874" stroke="#ced9e3" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="48" cy="327" r="20" fill="#834410"/>
+    <text x="48" y="334" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+    <text x="85" y="334" font-size="21" font-weight="700" fill="#834410" text-anchor="start">監視</text>
+    <text x="352" y="334" font-size="19" font-weight="400" fill="#172d44" text-anchor="start">異常を検知する指標とアラームを設定</text>
+    <path d="M84 358 H874" stroke="#ced9e3" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="48" cy="389" r="20" fill="#834410"/>
+    <text x="48" y="396" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+    <text x="85" y="396" font-size="21" font-weight="700" fill="#834410" text-anchor="start">障害と復旧</text>
+    <text x="352" y="396" font-size="19" font-weight="400" fill="#172d44" text-anchor="start">サービスの応答、発報、正常復帰を確認</text>
+    <path d="M84 420 H874" stroke="#ced9e3" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="48" cy="451" r="20" fill="#096553"/>
+    <text x="48" y="458" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+    <text x="85" y="458" font-size="21" font-weight="700" fill="#096553" text-anchor="start">撤去</text>
+    <text x="352" y="458" font-size="19" font-weight="400" fill="#172d44" text-anchor="start">管理対象の残存ゼロと対象外の資源の保持</text>
+  </g>
+</svg>
