@@ -16,70 +16,13 @@ This is not a simple service-name substitution of the AWS and Azure editions. It
 
 ## Validation Lifecycle Flow
 
-```mermaid
-flowchart LR
-    P1["Phase 1: Bootstrap<br/>(GCS & WIF)"] --> P2["Phase 2: Core Web<br/>(VPC, Global ALB, MIG)"]
-    P2 --> P3["Phase 3: State Migration<br/>(GCS Native Lock)"]
-    P3 --> P4["Phase 4: CI/CD Pipeline<br/>(GitHub OIDC + WIF)"]
-    P4 --> P5["Phase 5: Monitoring<br/>(Cloud Monitoring & Logging)"]
-    P5 --> P6["Phase 6: Chaos Test<br/>(MIG Scale Down)"]
-    P6 --> P7["Phase 7: Clean Destroy<br/>(0 Active Remaining)"]
-```
+![GCP checks from bootstrap, web deployment and state migration through CI/CD, monitoring, fault testing and teardown.](../docs/gcp/images/lifecycle.en.svg)
 
 ## Architecture
 
-![Architecture diagram of GCP AI Infrastructure Validation](../docs/gcp/images/gcp-architecture.png)
+![GCP routes HTTP to two private VMs across zones. Packages use Cloud NAT. Monitoring, identity and state paths appear below.](../docs/gcp/images/architecture.en.svg)
 
-```mermaid
-flowchart TB
-    Client((Internet Client))
-
-    subgraph GitHub["GitHub Ecosystem"]
-        GHA["GitHub Actions Runner<br/>(PR Plan / Main Apply)"]
-    end
-
-    subgraph GCP["Google Cloud / Tokyo (asia-northeast1)"]
-        subgraph Bootstrap["Bootstrap & WIF"]
-            WIF["Workload Identity Pool & Provider<br/>exact GitHub subject binding"]
-            SA_PR["Service Account (PR)<br/>read-only custom role"]
-            SA_Apply["Service Account (Apply)<br/>CRUD custom role"]
-            GCSState["GCS Remote State Bucket<br/>(Native GCS Locking)"]
-        end
-
-        subgraph VPC["Custom VPC Network"]
-            IP["Global External IP"]
-            ALB["Global External Application Load Balancer<br/>HTTP :80 / URL Map / Backend Service"]
-
-            subgraph Subnet["Regional Private Subnet"]
-                MIG["Regional MIG (Fixed 2 Instances)<br/>Auto-healing & Even Zone Spread"]
-                VM1["VM Web #1 (Zone A)<br/>Ubuntu 24.04 + Nginx<br/>No External IP"]
-                VM2["VM Web #2 (Zone C)<br/>Ubuntu 24.04 + Nginx<br/>No External IP"]
-                NAT["Cloud Router + Cloud NAT<br/>(Egress TCP 80/443 only)"]
-            end
-        end
-
-        subgraph Observability["Cloud Operations"]
-            Logging["Cloud Logging<br/>(LB Access Logs & Health Transitions)"]
-            Monitoring["Cloud Monitoring<br/>- Uptime Check (external monitoring)<br/>- Alert Policies (5)<br/>- Log-based Metric (1)"]
-        end
-    end
-
-    Client -->|"HTTP :80"| IP --> ALB
-    ALB -->|"GFE / Health Check source<br/>TCP :80 only"| MIG
-    MIG --- VM1 & VM2
-    VM1 --> NAT
-    VM2 --> NAT
-
-    ALB -. Access Logs .-> Logging
-    Logging -. Log-based Metric .-> Monitoring
-    MIG -. Instance / CPU Metrics .-> Monitoring
-    ALB -. Request Count (5xx) .-> Monitoring
-
-    GHA -->|"OIDC Token (JWT)"| WIF
-    WIF --> SA_PR & SA_Apply
-    SA_Apply --> GCSState
-    SA_Apply -->|"GCP API Apply"| VPC
-```
+[Open the original full-resolution diagram (PNG)](../docs/gcp/images/gcp-architecture.png)
 
 The Internet-facing entry point is consolidated into a Global External Application Load Balancer, which forwards HTTP to two private VMs in a Regional MIG in the Tokyo region. Package retrieval by the VMs is limited to Cloud NAT, and Cloud Monitoring / Logging monitor availability, Backend, CPU, and HTTP 5xx. GitHub Actions authenticates with short-lived credentials through Workload Identity Federation, and Terraform State is shared in GCS with versioning and locking enabled.
 
@@ -112,13 +55,13 @@ See [Architecture](../docs/gcp/02-architecture.en.md) for details.
 
 ### Quantitative Metrics
 
-| Metric | Result / Status | Visual indicator |
-|---|---|---|
-| **Overall evaluation** | **Success (Level 2 achieved autonomously)** | `██████████ 100%` |
-| **HTTP 200 availability** | No downtime even during failure testing | `██████████ 100%` |
-| **Root resources fully deleted** | 25 / 25 deleted | `██████████ 100%` |
-| **Bootstrap fully deleted** | 13 / 13 deleted | `██████████ 100%` |
-| **Remaining managed resources** | 0 active | `░░░░░░░░░░ 0` |
+| Metric | Result / Status |
+|---|---|
+| **Overall evaluation** | **Success (Level 2 achieved autonomously)** |
+| **HTTP 200 availability** | No downtime even during failure testing |
+| **Root resources fully deleted** | 25 / 25 deleted |
+| **Bootstrap fully deleted** | 13 / 13 deleted |
+| **Remaining managed resources** | 0 active |
 
 ### Status by Validation Item
 

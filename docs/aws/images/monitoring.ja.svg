@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="586" viewBox="0 0 860 586" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">AWS · CloudWatchの7アラーム</title>
+  <desc id="desc">AWSの監視対象、指標と発報条件。各行を左から右に読む。</desc>
+  <rect x="0" y="0" width="860" height="586" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#fff0d9" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#914600" text-anchor="middle">AWS</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">CloudWatchの7アラーム</text>
+  <text x="109" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">監視対象</text>
+  <text x="348" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">指標・イベント</text>
+  <text x="663" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">発報条件と評価期間</text>
+  <rect x="22" y="120" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="157" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">Target group</text>
+  <path d="M201 150 L220 150 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="120" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="157" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">HealthyHostCount</text>
+  <path d="M475 150 L494 150 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="120" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="145" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">正常な台数が1未満</text>
+  <text x="670" y="168" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">1分 × 2回</text>
+  <rect x="22" y="188" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="225" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">Target group</text>
+  <path d="M201 218 L220 218 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="188" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="225" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">UnHealthyHostCount</text>
+  <path d="M475 218 L494 218 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="188" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="213" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">異常な台数が1以上</text>
+  <text x="670" y="236" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">1分 × 2回</text>
+  <rect x="22" y="256" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="293" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">ALB + Target</text>
+  <path d="M201 286 L220 286 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="256" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="293" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">ELB + Target 5xx</text>
+  <path d="M475 286 L494 286 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="256" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="281" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">合計5件以上</text>
+  <text x="670" y="304" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">5分間</text>
+  <rect x="22" y="324" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="361" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">EC2 × 2</text>
+  <path d="M201 354 L220 354 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="324" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="361" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">CPUUtilization</text>
+  <path d="M475 354 L494 354 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="324" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="349" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">各台の平均が80%以上</text>
+  <text x="670" y="372" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">5分 × 3回</text>
+  <rect x="22" y="392" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="429" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">EC2 × 2</text>
+  <path d="M201 422 L220 422 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="392" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="429" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">StatusCheckFailed</text>
+  <path d="M475 422 L494 422 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="392" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="417" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">1以上または欠損</text>
+  <text x="670" y="440" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">1分 × 2回</text>
+  <text x="430" y="492" font-size="18" font-weight="400" fill="#354f68" text-anchor="middle">ALBのアクセスログ  →  専用S3バケット  →  14日後に削除</text>
+  <rect x="22" y="517" width="816" height="48" rx="9" fill="#fff0d9" stroke="none"/>
+  <text x="430" y="548" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">CPUとステータスはEC2ごとに評価。外部通知のアクションは未設定。</text>
+</svg>

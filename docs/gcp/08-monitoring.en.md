@@ -8,46 +8,7 @@
 
 Use only native metrics, external monitoring, and Health Check state-transition logs. Ops Agent, Log Analytics, BigQuery export, a dedicated Log bucket, and Dashboards are not added.
 
-```mermaid
-flowchart LR
-    subgraph Sources["Monitoring data sources"]
-        LB["Global External ALB"]
-        MIG["Regional MIG (Fixed 2 VMs)"]
-        Uptime["Google Uptime Checkers (distributed PoPs)"]
-    end
-
-    subgraph Signals["Metric & log signals"]
-        M1["uptime_url/check_passed"]
-        M2["instance_group/size"]
-        M3["logging.googleapis.com/user/health_check_anomaly<br/>(Log-based Metric)"]
-        M4["instance/cpu/utilization"]
-        M5["https/request_count (5xx)"]
-    end
-
-    subgraph Policies["Cloud Monitoring Alert Policies (5 total)"]
-        P1["Web outage alarm (check_passed failure from >=2 locations)"]
-        P2["Backend capacity-drop alarm (size < 2)"]
-        P3["Health Check anomaly alarm (UNHEALTHY/TIMEOUT >=1)"]
-        P4["High CPU load alarm (utilization > 80%)"]
-        P5["HTTP 5xx surge alarm (count >= 5 / 5 min)"]
-    end
-
-    subgraph Logging["Cloud Logging"]
-        LogBucket["_Default Log Bucket<br/>(LB Access Logs & Health Transitions)"]
-    end
-
-    Uptime --> M1
-    MIG --> M2 & M4
-    LB -.->|"Access logs & health logs"| LogBucket
-    LogBucket -.->|"Log-based Metric"| M3
-    LB --> M5
-
-    M1 --> P1
-    M2 --> P2
-    M3 --> P3
-    M4 --> P4
-    M5 --> P5
-```
+![GCP monitoring sources, signals and alert conditions, read from left to right.](images/monitoring.en.svg)
 
 | Requirement | Data source | Alert condition |
 |---|---|---|
@@ -117,41 +78,7 @@ On the third main apply, the Health Check Alert that had not been created was ad
 
 ## Failure Test
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Tester as Tester (AI/Human)
-    participant ALB as Global External ALB
-    participant MIG as Regional MIG (Tokyo)
-    participant VM1 as VM Web #1 (Zone A)
-    participant VM2 as VM Web #2 (Zone C)
-    participant CM as Cloud Monitoring (Alert Policies)
-    actor Client as External client (curl)
-
-    Note over VM1,VM2: Normal operation phase (MIG Size = 2)
-    Client->>ALB: HTTP GET /
-    ALB->>VM1: Distribute traffic
-    ALB-->>Client: HTTP 200 OK (2 Healthy Backends)
-
-    Note over Tester,MIG: Fault injection (shrink MIG Target Size from 2 -> 1)
-    Tester->>MIG: gcloud compute instance-groups managed resize --size=1
-    MIG-->>VM2: Instance stop / delete processing
-    MIG-.->|Send metric: instance_group/size = 1| CM
-    CM-->>CM: After 2 minutes, Backend Capacity Alert fires (Incident OPEN / Fired)
-
-    Note over Client,ALB: Confirm no service downtime
-    Client->>ALB: HTTP GET /
-    ALB->>VM1: Consolidate traffic onto the running Zone A VM1
-    ALB-->>Client: HTTP 200 OK (continues without downtime)
-
-    Note over Tester,MIG: Recovery phase (restore MIG Target Size from 1 -> 2)
-    Tester->>MIG: gcloud compute instance-groups managed resize --size=2
-    MIG-->>VM2: Provision new VM & start Nginx
-    MIG->>VM2: Health Check (auto-healing verification)
-    VM2-->>MIG: HTTP 200 OK (RUNNING / HEALTHY)
-    MIG-.->|Send metric: instance_group/size = 2| CM
-    CM-->>CM: Incident automatically closed (Resolved)
-```
+![GCP · MIG scale-down and capacity recovery. Resize the running group. Terraform still specifies two VMs. The capacity incident closed. The follow-up plan had no changes.](images/recovery.en.svg)
 
 The Regional MIG's target size was temporarily shrunk from 2 instances to 1, causing a capacity drop without changing the existing Terraform definition.
 

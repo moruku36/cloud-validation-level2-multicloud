@@ -6,47 +6,9 @@
 
 ## Architecture Diagram
 
-![Architecture diagram of the Azure validation environment](images/azure-architecture.png)
+![Azure routes HTTP to two private VMs across zones. Packages use NAT Gateway. Monitoring, identity and state paths appear below.](images/architecture.en.svg)
 
-```mermaid
-flowchart TB
-    Client((Internet Client))
-
-    subgraph Azure["Microsoft Azure / Japan East"]
-        subgraph RG["Resource Group: rg-workload"]
-            subgraph VNet["Virtual Network (10.1.0.0/16)"]
-                subgraph Subnet_AG["AppGateway Dedicated Subnet (10.1.1.0/24)"]
-                    AppGW["Application Gateway Standard_v2<br/>HTTP :80 (Public IP)<br/>Frontend / Health Probe"]
-                    NSG_AG["NSG: Inbound Allow GatewayManager:65200-65535<br/>Inbound Allow Internet:80"]
-                end
-
-                subgraph Subnet_VM["Private Backend Subnet (10.1.2.0/24)"]
-                    VM1["VM Web #1 (Zone 1)<br/>Ubuntu 24.04 + Nginx<br/>No Public IP"]
-                    VM2["VM Web #2 (Zone 2)<br/>Ubuntu 24.04 + Nginx<br/>No Public IP"]
-                    NSG_VM["NSG: Inbound Allow AppGW Subnet:80 only<br/>Deny All VNet Direct Inbound<br/>Deny Direct Internet"]
-                end
-
-                NATGW["NAT Gateway + Public IP<br/>(Private Subnet Egress TCP 80/443)"]
-            end
-
-            subgraph Observability["Monitoring & Diagnostics"]
-                Monitor["Azure Monitor Alert Rules (7 rules)<br/>+ Action Group<br/>+ Activity Log Alert"]
-                DiagStore["Storage Account (Blob)<br/>AppGW Access Logs (30-day retention)"]
-            end
-        end
-    end
-
-    Client -->|"HTTP :80"| AppGW
-    AppGW -->|"HTTP :80 (allowed by NSG)"| VM1
-    AppGW -->|"HTTP :80 (allowed by NSG)"| VM2
-    VM1 --> NATGW
-    VM2 --> NATGW
-
-    AppGW -. diagnostic log delivery .-> DiagStore
-    AppGW -. metrics .-> Monitor
-    VM1 -. Availability / CPU .-> Monitor
-    VM2 -. Availability / CPU .-> Monitor
-```
+[Open the original full-resolution diagram (PNG)](images/azure-architecture.png)
 
 ## Communication Rules and Security Boundaries
 

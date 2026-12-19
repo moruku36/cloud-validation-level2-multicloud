@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="502" viewBox="0 0 860 502" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">エンジニアとCodexの役割分担</title>
+  <desc id="desc">人間が要件と承認条件を決め、Codexが実装と技術調査を行い、結果を人間が確認。</desc>
+  <rect x="0" y="0" width="860" height="502" rx="15" fill="#f6f8fb" stroke="none"/>
+  <text x="26" y="45" font-size="24" font-weight="700" fill="#182f49">エンジニアとCodexの役割分担</text>
+  <text x="26" y="94" font-size="18" font-weight="700" fill="#354f68">工程</text>
+  <text x="306" y="94" font-size="19" font-weight="700" fill="#182f49" text-anchor="middle">エンジニアの判断</text>
+  <text x="663" y="94" font-size="19" font-weight="700" fill="#182f49" text-anchor="middle">Codexの作業</text>
+  <text x="26" y="147" font-size="18" font-weight="700" fill="#223e61">要件と設計</text>
+  <rect x="143" y="114" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="114" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="147" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">可用性、予算、公開範囲を決定</text>
+  <text x="661" y="147" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">サービスを選び、Terraformで具体化</text>
+  <text x="26" y="209" font-size="18" font-weight="700" fill="#223e61">認証と権限</text>
+  <rect x="143" y="176" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="176" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="209" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">本人確認と信頼境界の判断</text>
+  <text x="661" y="209" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">ポリシーを作成し、OIDC条件を照合</text>
+  <text x="26" y="271" font-size="18" font-weight="700" fill="#223e61">変更と適用</text>
+  <rect x="143" y="238" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="238" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="271" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">差分を審査し、実行を承認</text>
+  <text x="661" y="271" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">CI/CDとState移行を実装</text>
+  <text x="26" y="333" font-size="18" font-weight="700" fill="#223e61">障害対応</text>
+  <rect x="143" y="300" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="300" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="333" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">停止の許容範囲と業務影響を判断</text>
+  <text x="661" y="333" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">監視を設定し、異常を調査して復旧</text>
+  <text x="26" y="395" font-size="18" font-weight="700" fill="#223e61">撤去</text>
+  <rect x="143" y="362" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="362" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="395" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">保護対象と削除対象を確定</text>
+  <text x="661" y="395" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">依存順に削除し、残存を確認</text>
+  <text x="26" y="457" font-size="18" font-weight="700" fill="#223e61">検証結果</text>
+  <rect x="143" y="424" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="424" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="457" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">証拠を確認し、受け入れを判断</text>
+  <text x="661" y="457" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">実行記録と再planの差分を提示</text>
+</svg>

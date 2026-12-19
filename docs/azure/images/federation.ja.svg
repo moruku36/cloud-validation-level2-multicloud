@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="616" viewBox="0 0 860 616" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">Azure · 検証時のOIDC認証とState操作</title>
+  <desc id="desc">AzureでGitHubの短期トークンを交換し、PRの計画と変更適用に進む2経路。</desc>
+  <rect x="0" y="0" width="860" height="616" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#e3f2ff" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#0b548a" text-anchor="middle">Azure</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">検証時のOIDC認証とState操作</text>
+  <rect x="22" y="77" width="816" height="72" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="430" y="108" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">GitHub ActionsがOIDCトークンを要求</text>
+  <text x="430" y="134" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">PRと適用で別のsubjectを使用  ·  GitHubが署名したJWTを発行</text>
+  <path d="M430 149 L430 171 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="179" width="816" height="77" rx="10" fill="#e3f2ff" stroke="#66a9d6"/>
+  <text x="430" y="212.5" font-size="20" font-weight="700" fill="#0b548a" text-anchor="middle">Microsoft Entra ID  ·  api://AzureADTokenExchange</text>
+  <text x="430" y="238.5" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">フェデレーション資格情報と照合し、対象のマネージドIDで認証</text>
+  <path d="M430 256 V274 M221 274 H639" fill="none" stroke="#526d87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M221 274 L221 292 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M639 274 L639 292 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="300" width="398" height="235" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <rect x="32" y="310" width="378" height="45" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="221" y="339" font-size="19" font-weight="700" fill="#0b548a" text-anchor="middle">PR審査  /  terraform plan</text>
+  <text x="221" y="384" font-size="17" font-weight="700" fill="#354f68" text-anchor="middle">pull_request</text>
+  <text x="50" y="419" font-size="17" font-weight="700" fill="#0b548a" text-anchor="middle">1</text>
+  <text x="72" y="419" font-size="17" font-weight="400" fill="#182f49">PR用マネージドID  ·  Reader</text>
+  <text x="50" y="451" font-size="17" font-weight="700" fill="#0b548a" text-anchor="middle">2</text>
+  <text x="72" y="451" font-size="17" font-weight="400" fill="#182f49">Blobを読み取る  ·  -lock=false</text>
+  <text x="50" y="483" font-size="17" font-weight="700" fill="#0b548a" text-anchor="middle">3</text>
+  <text x="72" y="483" font-size="17" font-weight="400" fill="#182f49">APIから現在の構成を取得</text>
+  <text x="50" y="515" font-size="17" font-weight="700" fill="#0b548a" text-anchor="middle">4</text>
+  <text x="72" y="515" font-size="17" font-weight="400" fill="#182f49">計画の差分を確認</text>
+  <rect x="440" y="300" width="398" height="235" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <rect x="450" y="310" width="378" height="45" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="639" y="339" font-size="19" font-weight="700" fill="#0b548a" text-anchor="middle">適用  /  terraform apply</text>
+  <text x="639" y="384" font-size="17" font-weight="700" fill="#354f68" text-anchor="middle">environment:terraform-production</text>
+  <text x="468" y="419" font-size="17" font-weight="700" fill="#0b548a" text-anchor="middle">1</text>
+  <text x="490" y="419" font-size="17" font-weight="400" fill="#182f49">適用用マネージドID  ·  Contributor</text>
+  <text x="468" y="451" font-size="17" font-weight="700" fill="#0b548a" text-anchor="middle">2</text>
+  <text x="490" y="451" font-size="17" font-weight="400" fill="#182f49">Blobのリースを取得</text>
+  <text x="468" y="483" font-size="17" font-weight="700" fill="#0b548a" text-anchor="middle">3</text>
+  <text x="490" y="483" font-size="17" font-weight="400" fill="#182f49">クラウドAPIで変更を適用</text>
+  <text x="468" y="515" font-size="17" font-weight="700" fill="#0b548a" text-anchor="middle">4</text>
+  <text x="490" y="515" font-size="17" font-weight="400" fill="#182f49">Stateを保存し、ロックを解放</text>
+  <rect x="22" y="550" width="816" height="48" rx="9" fill="#e3f2ff" stroke="none"/>
+  <text x="430" y="581" font-size="18" font-weight="700" fill="#0b548a" text-anchor="middle">読取用と変更用のIDを分離。書き込み中はBlobのリースで競合を防止。</text>
+</svg>

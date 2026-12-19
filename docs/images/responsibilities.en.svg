@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="502" viewBox="0 0 860 502" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">How the engineer and Codex shared the work</title>
+  <desc id="desc">The engineer set requirements and approved changes. Codex implemented them and returned evidence for review.</desc>
+  <rect x="0" y="0" width="860" height="502" rx="15" fill="#f6f8fb" stroke="none"/>
+  <text x="26" y="45" font-size="24" font-weight="700" fill="#182f49">How the engineer and Codex shared the work</text>
+  <text x="26" y="94" font-size="18" font-weight="700" fill="#354f68">Stage</text>
+  <text x="306" y="94" font-size="19" font-weight="700" fill="#182f49" text-anchor="middle">Engineer decisions</text>
+  <text x="663" y="94" font-size="19" font-weight="700" fill="#182f49" text-anchor="middle">Codex tasks</text>
+  <text x="26" y="147" font-size="18" font-weight="700" fill="#223e61">Design</text>
+  <rect x="143" y="114" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="114" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="147" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Set budget, scope and availability.</text>
+  <text x="661" y="147" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Select services and implement IaC.</text>
+  <text x="26" y="209" font-size="18" font-weight="700" fill="#223e61">Identity</text>
+  <rect x="143" y="176" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="176" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="209" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Verify identity and approve trust.</text>
+  <text x="661" y="209" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Write policies and check OIDC claims.</text>
+  <text x="26" y="271" font-size="18" font-weight="700" fill="#223e61">Changes</text>
+  <rect x="143" y="238" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="238" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="271" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Review the diff and authorize work.</text>
+  <text x="661" y="271" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Implement CI/CD and migrate state.</text>
+  <text x="26" y="333" font-size="18" font-weight="700" fill="#223e61">Incidents</text>
+  <rect x="143" y="300" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="300" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="333" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Judge downtime and business impact.</text>
+  <text x="661" y="333" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Monitor, diagnose and restore service.</text>
+  <text x="26" y="395" font-size="18" font-weight="700" fill="#223e61">Cleanup</text>
+  <rect x="143" y="362" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="362" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="395" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Specify what to keep or remove.</text>
+  <text x="661" y="395" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Delete in order and check for leftovers.</text>
+  <text x="26" y="457" font-size="18" font-weight="700" fill="#223e61">Evidence</text>
+  <rect x="143" y="424" width="327" height="52" rx="10" fill="#e9eff6" stroke="none"/>
+  <rect x="486" y="424" width="351" height="52" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="306" y="457" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Review results and decide acceptance.</text>
+  <text x="661" y="457" font-size="17" font-weight="400" fill="#182f49" text-anchor="middle">Present logs and follow-up plans.</text>
+</svg>

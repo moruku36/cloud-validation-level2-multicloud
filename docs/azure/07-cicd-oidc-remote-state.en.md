@@ -19,42 +19,7 @@ To keep using GitHub-hosted runners, the Storage public network endpoint is left
 
 ## OIDC Authentication and Blob Lease Exclusive Control Flow
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as Developer
-    participant GH as GitHub Actions Runner
-    participant OIDC as GitHub OIDC Token Service
-    participant Entra as Microsoft Entra ID
-    participant MI as Managed Identity (PR / Apply)
-    participant Blob as Azure Blob Storage (tfstate)
-    participant ARM as Azure Resource Manager
-
-    Note over Dev,GH: When a PR is created (PR Workflow)
-    Dev->>GH: Open Pull Request
-    GH->>OIDC: Request ID Token (aud: api://AzureADTokenExchange)
-    OIDC-->>GH: Short-lived JWT (sub: ...:pull_request)
-    GH->>Entra: Verify Federated Credential & request token
-    Entra->>MI: Bind to the PR Managed Identity (Reader permission)
-    Entra-->>GH: Issue Azure Access Token
-    GH->>Blob: Read State with -lock=false (Blob Data Reader)
-    GH->>ARM: Read-only ARM API call (terraform plan)
-    GH-->>Dev: Show diff in PR comment
-
-    Note over Dev,GH: When merged to main (Apply Workflow)
-    Dev->>GH: Merge to main branch (Environment: terraform-production)
-    GH->>OIDC: Request ID Token
-    OIDC-->>GH: Short-lived JWT (sub: ...:environment:terraform-production)
-    GH->>Entra: Verify Federated Credential
-    Entra->>MI: Bind to the Apply Managed Identity (Contributor permission)
-    Entra-->>GH: Issue Azure Access Token
-    GH->>Blob: Request Blob Lease acquisition (exclusive State lock)
-    Blob-->>GH: Acquire 60-second Lease (other processes rejected on conflict)
-    GH->>ARM: terraform apply (create/update resources)
-    GH->>Blob: Upload updated tfstate
-    GH->>Blob: Release Blob Lease (unlock)
-    GH-->>Dev: Apply completion notification
-```
+![Azure exchanges a GitHub identity token for temporary credentials. The two paths show plan and apply.](images/federation.en.svg)
 
 ## Bootstrap Implementation Results
 

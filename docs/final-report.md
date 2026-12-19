@@ -40,70 +40,11 @@
 
 ### 3クラウドのアーキテクチャパターン比較
 
-```mermaid
-flowchart TB
-    subgraph Client["外部クライアント"]
-        User((Web User))
-    end
-
-    subgraph AWS["1. AWS (個別EC2 & AZ分割Subnet)"]
-        ALB["ALB (Public Subnets)"]
-        EC2_1["EC2 #1 (AZ-1a)"]
-        EC2_2["EC2 #2 (AZ-1c)"]
-        S3EP["S3 Gateway Endpoint<br/>(Package取得)"]
-        ALB --> EC2_1 & EC2_2
-        EC2_1 & EC2_2 --> S3EP
-    end
-
-    subgraph Azure["2. Azure (専用Subnet AppGW & Zone指定VM)"]
-        AppGW["App Gateway (専用Subnet)"]
-        VM_1["Linux VM (Zone 1)"]
-        VM_2["Linux VM (Zone 2)"]
-        NATGW["NAT Gateway<br/>(Package取得)"]
-        AppGW --> VM_1 & VM_2
-        VM_1 & VM_2 --> NATGW
-    end
-
-    subgraph GCP["3. GCP (Global ALB & Regional MIG)"]
-        GALB["Global External ALB"]
-        MIG["Regional MIG (EVEN Zone分散)"]
-        CNAT["Cloud Router + Cloud NAT<br/>(Package取得)"]
-        GALB --> MIG
-        MIG --> CNAT
-    end
-
-    User -->|"HTTP :80"| ALB
-    User -->|"HTTP :80"| AppGW
-    User -->|"HTTP :80"| GALB
-```
+![AWSはS3エンドポイント、AzureとGCPはNATを使ってパッケージを取得。](images/network-comparison.ja.svg)
 
 ### OIDC認証・Remote State排他制御方式の比較
 
-```mermaid
-flowchart LR
-    subgraph GH["GitHub Actions"]
-        JWT["OIDC Token (JWT)"]
-    end
-
-    subgraph AWS_ID["AWS STS & S3"]
-        STS["STS AssumeRole"] --> Role["IAM Terraform Role"]
-        Role --> S3["S3 Remote State<br/>(use_lockfile = true)"]
-    end
-
-    subgraph Azure_ID["Microsoft Entra ID & Blob"]
-        Entra["Entra Federated Identity"] --> MI["Managed Identity<br/>(PR / Apply 分離)"]
-        MI --> Blob["Azure Blob Storage<br/>(Blob Lease Lock)"]
-    end
-
-    subgraph GCP_ID["Google Cloud WIF & GCS"]
-        WIF["Workload Identity Federation"] --> SA["Service Account<br/>(PR / Apply 分離)"]
-        SA --> GCS["GCS Remote State<br/>(GCS Native Lock)"]
-    end
-
-    JWT --> STS
-    JWT --> Entra
-    JWT --> WIF
-```
+![AWSはIAMロールを共用。AzureとGCPはPRと適用でIDを分離。](images/identity-comparison.ja.svg)
 
 | 項目 | AWS | Azure | GCP |
 |---|---|---|---|
@@ -141,18 +82,11 @@ flowchart LR
 
 ### 管理リソース数とクリーンアップ実績の視覚化
 
-```mermaid
-xychart-beta
-    title "3クラウドのTerraform管理リソース数（Root vs Bootstrap）"
-    x-axis ["AWS", "Azure", "GCP"]
-    y-axis "リソース数 (件)" 0 --> 50
-    bar [39, 41, 25]
-    bar [9, 12, 13]
-```
+![AWSは39＋9で48件、Azureは41＋12で53件、GCPは25＋13で38件。合計139件。](images/cleanup-counts.ja.svg)
 
-- **AWS**: Root 39件 + Bootstrap 9件 = 合計48リソース (`██████████ 100% 削除完了 / 残存 0`)
-- **Azure**: Root 41件 + Bootstrap 12件 = 合計53リソース (`██████████ 100% 削除完了 / 残存 0`)
-- **GCP**: Root 25件 + Bootstrap 13件 = 合計38リソース (`██████████ 100% 削除完了 / active 0`)
+- **AWS**: Root 39件 + Bootstrap 9件 = 合計48リソース (削除完了 / 残存 0)
+- **Azure**: Root 41件 + Bootstrap 12件 = 合計53リソース (削除完了 / 残存 0)
+- **GCP**: Root 25件 + Bootstrap 13件 = 合計38リソース (削除完了 / active 0)
 
 | 指標 | AWS | Azure | GCP |
 |---|---:|---:|---:|
@@ -264,27 +198,7 @@ GCPはroot safe plan初回成功、意図しないdrift 0、No changes 13回、c
 
 ## 10. AI時代のクラウドエンジニアに何が残るのか
 
-```mermaid
-flowchart TB
-    subgraph Human["人間に残る高付加価値な責任・判断境界"]
-        H1["要件定義・可用性/予算/公開範囲の最終決定"]
-        H2["IAM / RBAC / WIF の信頼境界・アカウント本人確認"]
-        H3["本番Apply / 破壊的操作(Destroy)の実行承認"]
-        H4["AIの出力（Plan / 診断 / 差分）の妥当性レビュー"]
-    end
-
-    subgraph AI["AIへ委任できた自律実行ライフサイクル"]
-        A1["Terraform コード設計・モジュール実装"]
-        A2["OIDC / Remote State / CI/CD パイプライン自動化"]
-        A3["CloudWatch / Azure Monitor / Cloud Operations 監視構成"]
-        A4["カオス障害試験の注入・自動復旧検証"]
-        A5["API制約・構文・権限エラーの自己診断と限定修正"]
-        A6["安全な依存順序による完全クリーンアップ"]
-    end
-
-    Human ==>|"要件指示 & ガバナンス承認"| AI
-    AI -.->|"実行結果・証跡・No changes確認"| Human
-```
+![人間が要件と承認条件を決め、Codexが実装と技術調査を行い、結果を人間が確認。](images/responsibilities.ja.svg)
 
 | 責任・作業 | 今回AIへ委任できた範囲 | 人間に残る判断 |
 |---|---|---|

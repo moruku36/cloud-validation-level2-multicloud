@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="534" viewBox="0 0 860 534" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">GCP · 検証の7工程</title>
+  <desc id="desc">GCPの基盤準備、Web構築、State移行、CI/CD、監視、障害試験、撤去の確認項目。</desc>
+  <rect x="0" y="0" width="860" height="534" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#e0f5e7" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#146238" text-anchor="middle">GCP</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">検証の7工程</text>
+  <path d="M49 100 V484" fill="none" stroke="#6cb28a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="100" r="18" fill="#146238"/>
+  <text x="49" y="106" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="84" y="107" font-size="20" font-weight="700" fill="#146238">基盤の準備</text>
+  <text x="304" y="107" font-size="18" font-weight="400" fill="#182f49">Cloud StorageとWorkload Identity Federation</text>
+  <path d="M85 132 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="164" r="18" fill="#146238"/>
+  <text x="49" y="170" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="84" y="171" font-size="20" font-weight="700" fill="#146238">Web基盤の構築</text>
+  <text x="304" y="171" font-size="18" font-weight="400" fill="#182f49">VPC、グローバルALB、リージョンMIGにVM 2台</text>
+  <path d="M85 196 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="228" r="18" fill="#146238"/>
+  <text x="49" y="234" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="84" y="235" font-size="20" font-weight="700" fill="#146238">Stateの移行</text>
+  <text x="304" y="235" font-size="18" font-weight="400" fill="#182f49">GCSへ移行し、バージョン管理とロックを使用</text>
+  <path d="M85 260 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="292" r="18" fill="#146238"/>
+  <text x="49" y="298" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="84" y="299" font-size="20" font-weight="700" fill="#146238">CI/CD</text>
+  <text x="304" y="299" font-size="18" font-weight="400" fill="#182f49">WIFでPR用と適用用のサービスアカウントを分離</text>
+  <path d="M85 324 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="356" r="18" fill="#146238"/>
+  <text x="49" y="362" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="84" y="363" font-size="20" font-weight="700" fill="#146238">監視</text>
+  <text x="304" y="363" font-size="18" font-weight="400" fill="#182f49">外形監視、アラートポリシー5件、ログベース指標1件</text>
+  <path d="M85 388 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="420" r="18" fill="#146238"/>
+  <text x="49" y="426" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="84" y="427" font-size="20" font-weight="700" fill="#146238">障害と復旧</text>
+  <text x="304" y="427" font-size="18" font-weight="400" fill="#182f49">MIGの目標台数を2台から1台に変更し、2台へ復元</text>
+  <path d="M85 452 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="484" r="18" fill="#146238"/>
+  <text x="49" y="490" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+  <text x="84" y="491" font-size="20" font-weight="700" fill="#146238">撤去</text>
+  <text x="304" y="491" font-size="18" font-weight="400" fill="#182f49">root 25件、bootstrap 13件を削除。稼働中の管理対象は0件</text>
+</svg>

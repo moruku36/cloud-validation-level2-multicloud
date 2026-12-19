@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="382" viewBox="0 0 860 382" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">撤去したTerraform管理項目</title>
+  <desc id="desc">AWSは39＋9で48件、Azureは41＋12で53件、GCPは25＋13で38件。合計139件。</desc>
+  <rect x="0" y="0" width="860" height="382" rx="15" fill="#f6f8fb" stroke="none"/>
+  <text x="26" y="45" font-size="24" font-weight="700" fill="#182f49">撤去したTerraform管理項目</text>
+  <text x="27" y="90" font-size="18" font-weight="700" fill="#354f68">環境</text>
+  <text x="143" y="90" font-size="18" font-weight="700" fill="#354f68">内訳  ·  濃色はroot、淡色はbootstrap</text>
+  <text x="790" y="90" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">合計</text>
+  <text x="27" y="144" font-size="21" font-weight="700" fill="#914600">AWS</text>
+  <rect x="142" y="110" width="429" height="51" rx="5" fill="#914600" stroke="none"/>
+  <rect x="573" y="110" width="99" height="51" rx="5" fill="#fff0d9" stroke="#db9d4d"/>
+  <text x="356.5" y="143" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">root  39</text>
+  <text x="622.5" y="143" font-size="20" font-weight="700" fill="#914600" text-anchor="middle">9</text>
+  <text x="790" y="144" font-size="22" font-weight="700" fill="#914600" text-anchor="middle">48</text>
+  <text x="27" y="212" font-size="21" font-weight="700" fill="#0b548a">Azure</text>
+  <rect x="142" y="178" width="451" height="51" rx="5" fill="#0b548a" stroke="none"/>
+  <rect x="595" y="178" width="132" height="51" rx="5" fill="#e3f2ff" stroke="#66a9d6"/>
+  <text x="367.5" y="211" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">root  41</text>
+  <text x="661" y="211" font-size="20" font-weight="700" fill="#0b548a" text-anchor="middle">12</text>
+  <text x="790" y="212" font-size="22" font-weight="700" fill="#0b548a" text-anchor="middle">53</text>
+  <text x="27" y="280" font-size="21" font-weight="700" fill="#146238">GCP</text>
+  <rect x="142" y="246" width="275" height="51" rx="5" fill="#146238" stroke="none"/>
+  <rect x="419" y="246" width="143" height="51" rx="5" fill="#e0f5e7" stroke="#6cb28a"/>
+  <text x="279.5" y="279" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">root  25</text>
+  <text x="490.5" y="279" font-size="20" font-weight="700" fill="#146238" text-anchor="middle">13</text>
+  <text x="790" y="280" font-size="22" font-weight="700" fill="#146238" text-anchor="middle">38</text>
+  <rect x="22" y="319" width="816" height="48" rx="9" fill="#e9eff6" stroke="none"/>
+  <text x="430" y="350" font-size="18" font-weight="700" fill="#223e61" text-anchor="middle">合計139件。3社とも撤去後に稼働中の管理対象は0件。</text>
+</svg>

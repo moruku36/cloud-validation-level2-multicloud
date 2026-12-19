@@ -44,70 +44,11 @@ This report is a post-hoc analysis that cross-checks the implementation of each 
 
 ### Comparison of the architecture patterns of the three clouds
 
-```mermaid
-flowchart TB
-    subgraph Client["External client"]
-        User((Web User))
-    end
-
-    subgraph AWS["1. AWS (individual EC2 & per-AZ Subnets)"]
-        ALB["ALB (Public Subnets)"]
-        EC2_1["EC2 #1 (AZ-1a)"]
-        EC2_2["EC2 #2 (AZ-1c)"]
-        S3EP["S3 Gateway Endpoint<br/>(Package retrieval)"]
-        ALB --> EC2_1 & EC2_2
-        EC2_1 & EC2_2 --> S3EP
-    end
-
-    subgraph Azure["2. Azure (dedicated-Subnet AppGW & Zone-specified VMs)"]
-        AppGW["App Gateway (dedicated Subnet)"]
-        VM_1["Linux VM (Zone 1)"]
-        VM_2["Linux VM (Zone 2)"]
-        NATGW["NAT Gateway<br/>(Package retrieval)"]
-        AppGW --> VM_1 & VM_2
-        VM_1 & VM_2 --> NATGW
-    end
-
-    subgraph GCP["3. GCP (Global ALB & Regional MIG)"]
-        GALB["Global External ALB"]
-        MIG["Regional MIG (EVEN Zone distribution)"]
-        CNAT["Cloud Router + Cloud NAT<br/>(Package retrieval)"]
-        GALB --> MIG
-        MIG --> CNAT
-    end
-
-    User -->|"HTTP :80"| ALB
-    User -->|"HTTP :80"| AppGW
-    User -->|"HTTP :80"| GALB
-```
+![AWS fetches packages via an S3 endpoint. Azure and GCP use NAT.](images/network-comparison.en.svg)
 
 ### Comparison of OIDC authentication and Remote State exclusive-control methods
 
-```mermaid
-flowchart LR
-    subgraph GH["GitHub Actions"]
-        JWT["OIDC Token (JWT)"]
-    end
-
-    subgraph AWS_ID["AWS STS & S3"]
-        STS["STS AssumeRole"] --> Role["IAM Terraform Role"]
-        Role --> S3["S3 Remote State<br/>(use_lockfile = true)"]
-    end
-
-    subgraph Azure_ID["Microsoft Entra ID & Blob"]
-        Entra["Entra Federated Identity"] --> MI["Managed Identity<br/>(PR / Apply separated)"]
-        MI --> Blob["Azure Blob Storage<br/>(Blob Lease Lock)"]
-    end
-
-    subgraph GCP_ID["Google Cloud WIF & GCS"]
-        WIF["Workload Identity Federation"] --> SA["Service Account<br/>(PR / Apply separated)"]
-        SA --> GCS["GCS Remote State<br/>(GCS Native Lock)"]
-    end
-
-    JWT --> STS
-    JWT --> Entra
-    JWT --> WIF
-```
+![AWS shares an IAM role. Azure and GCP separate PR and apply identities.](images/identity-comparison.en.svg)
 
 | Item | AWS | Azure | GCP |
 |---|---|---|---|
@@ -145,18 +86,11 @@ The following is a qualitative assessment from this experiment and is not a diff
 
 ### Visualization of managed resource counts and cleanup results
 
-```mermaid
-xychart-beta
-    title "Terraform-managed resource counts of the 3 clouds (Root vs Bootstrap)"
-    x-axis ["AWS", "Azure", "GCP"]
-    y-axis "Number of resources (count)" 0 --> 50
-    bar [39, 41, 25]
-    bar [9, 12, 13]
-```
+![Root and bootstrap totals for AWS 39 + 9 = 48, Azure 41 + 12 = 53, GCP 25 + 13 = 38. Total 139.](images/cleanup-counts.en.svg)
 
-- **AWS**: Root 39 + Bootstrap 9 = 48 resources in total (`██████████ 100% deleted / 0 remaining`)
-- **Azure**: Root 41 + Bootstrap 12 = 53 resources in total (`██████████ 100% deleted / 0 remaining`)
-- **GCP**: Root 25 + Bootstrap 13 = 38 resources in total (`██████████ 100% deleted / active 0`)
+- **AWS**: Root 39 + Bootstrap 9 = 48 resources in total (deleted / 0 remaining)
+- **Azure**: Root 41 + Bootstrap 12 = 53 resources in total (deleted / 0 remaining)
+- **GCP**: Root 25 + Bootstrap 13 = 38 resources in total (deleted / active 0)
 
 | Metric | AWS | Azure | GCP |
 |---|---:|---:|---:|
@@ -268,27 +202,7 @@ Of these, the suppression of input differences, cleanup order, and environment-a
 
 ## 10. What Remains for Cloud Engineers in the AI Era
 
-```mermaid
-flowchart TB
-    subgraph Human["High-value responsibilities and decision boundaries that remain with humans"]
-        H1["Requirements definition; final decisions on availability/budget/exposure scope"]
-        H2["Trust boundaries of IAM / RBAC / WIF; account identity verification"]
-        H3["Approval to execute production Apply / destructive operations (Destroy)"]
-        H4["Review of the validity of the AI's output (Plan / diagnosis / diffs)"]
-    end
-
-    subgraph AI["Autonomously executed lifecycle that could be delegated to AI"]
-        A1["Terraform code design and module implementation"]
-        A2["Automation of OIDC / Remote State / CI/CD pipelines"]
-        A3["CloudWatch / Azure Monitor / Cloud Operations monitoring configuration"]
-        A4["Injection of chaos failure tests and automatic recovery verification"]
-        A5["Self-diagnosis and limited fixes for API constraints, syntax, and permission errors"]
-        A6["Complete cleanup in a safe dependency order"]
-    end
-
-    Human ==>|"Requirement instructions & governance approval"| AI
-    AI -.->|"Execution results, evidence, No changes confirmation"| Human
-```
+![The engineer set requirements and approved changes. Codex implemented them and returned evidence for review.](images/responsibilities.en.svg)
 
 | Responsibility / task | Scope delegated to AI this time | Judgments that remain with humans |
 |---|---|---|

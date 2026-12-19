@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="454" viewBox="0 0 860 454" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">Web traffic and package downloads</title>
+  <desc id="desc">AWS fetches packages via an S3 endpoint. Azure and GCP use NAT.</desc>
+  <rect x="0" y="0" width="860" height="454" rx="15" fill="#f6f8fb" stroke="none"/>
+  <text x="26" y="45" font-size="24" font-weight="700" fill="#182f49">Web traffic and package downloads</text>
+  <text x="217" y="93" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">HTTP port 80</text>
+  <text x="462" y="93" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">Private web tier</text>
+  <text x="707" y="93" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">Package egress</text>
+  <rect x="18" y="113" width="824" height="82" rx="10" fill="#ffffff" stroke="#cbd8e3"/>
+  <rect x="26" y="121" width="85" height="66" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="68" y="161" font-size="19" font-weight="700" fill="#914600" text-anchor="middle">AWS</text>
+  <text x="217" y="148" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Application LB</text>
+  <text x="217" y="173" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Two public subnets</text>
+  <path d="M323 154 L346 154 m-7 -6 l7 6 -7 6" fill="none" stroke="#914600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="148" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Two EC2 instances</text>
+  <text x="462" y="173" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Separate availability zones</text>
+  <path d="M568 154 L591 154 m-7 -6 l7 6 -7 6" fill="none" stroke="#914600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="707" y="148" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">S3 Gateway Endpoint</text>
+  <text x="707" y="173" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Amazon Linux packages</text>
+  <rect x="18" y="207" width="824" height="82" rx="10" fill="#ffffff" stroke="#cbd8e3"/>
+  <rect x="26" y="215" width="85" height="66" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="68" y="255" font-size="19" font-weight="700" fill="#0b548a" text-anchor="middle">Azure</text>
+  <text x="217" y="242" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Application Gateway</text>
+  <text x="217" y="267" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Dedicated subnet</text>
+  <path d="M323 248 L346 248 m-7 -6 l7 6 -7 6" fill="none" stroke="#0b548a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="242" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Two Linux VMs</text>
+  <text x="462" y="267" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Zones 1 and 2</text>
+  <path d="M568 248 L591 248 m-7 -6 l7 6 -7 6" fill="none" stroke="#0b548a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="707" y="242" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">NAT Gateway</text>
+  <text x="707" y="267" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Package repositories</text>
+  <rect x="18" y="301" width="824" height="82" rx="10" fill="#ffffff" stroke="#cbd8e3"/>
+  <rect x="26" y="309" width="85" height="66" rx="10" fill="#e0f5e7" stroke="none"/>
+  <text x="68" y="349" font-size="19" font-weight="700" fill="#146238" text-anchor="middle">GCP</text>
+  <text x="217" y="336" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Global External ALB</text>
+  <text x="217" y="361" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Global IP address</text>
+  <path d="M323 342 L346 342 m-7 -6 l7 6 -7 6" fill="none" stroke="#146238" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="336" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Regional MIG</text>
+  <text x="462" y="361" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Two VMs across two zones</text>
+  <path d="M568 342 L591 342 m-7 -6 l7 6 -7 6" fill="none" stroke="#146238" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="707" y="336" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Cloud NAT</text>
+  <text x="707" y="361" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Set up via Cloud Router</text>
+  <text x="430" y="425" font-size="18" font-weight="400" fill="#354f68" text-anchor="middle">Each VM uses the egress path at right to fetch packages.</text>
+</svg>

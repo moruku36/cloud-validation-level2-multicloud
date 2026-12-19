@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="534" viewBox="0 0 860 534" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">GCP · Seven stages of validation</title>
+  <desc id="desc">GCP checks from bootstrap, web deployment and state migration through CI/CD, monitoring, fault testing and teardown.</desc>
+  <rect x="0" y="0" width="860" height="534" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#e0f5e7" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#146238" text-anchor="middle">GCP</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">Seven stages of validation</text>
+  <path d="M49 100 V484" fill="none" stroke="#6cb28a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="100" r="18" fill="#146238"/>
+  <text x="49" y="106" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="84" y="107" font-size="20" font-weight="700" fill="#146238">Bootstrap</text>
+  <text x="304" y="107" font-size="18" font-weight="400" fill="#182f49">Cloud Storage and Workload Identity Federation</text>
+  <path d="M85 132 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="164" r="18" fill="#146238"/>
+  <text x="49" y="170" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="84" y="171" font-size="20" font-weight="700" fill="#146238">Web platform</text>
+  <text x="304" y="171" font-size="18" font-weight="400" fill="#182f49">VPC, global ALB and two VMs in a regional MIG</text>
+  <path d="M85 196 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="228" r="18" fill="#146238"/>
+  <text x="49" y="234" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="84" y="235" font-size="20" font-weight="700" fill="#146238">State migration</text>
+  <text x="304" y="235" font-size="18" font-weight="400" fill="#182f49">Move state to GCS with versioning and locking.</text>
+  <path d="M85 260 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="292" r="18" fill="#146238"/>
+  <text x="49" y="298" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="84" y="299" font-size="20" font-weight="700" fill="#146238">CI/CD</text>
+  <text x="304" y="299" font-size="18" font-weight="400" fill="#182f49">Use WIF with separate PR and apply service accounts.</text>
+  <path d="M85 324 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="356" r="18" fill="#146238"/>
+  <text x="49" y="362" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="84" y="363" font-size="20" font-weight="700" fill="#146238">Monitoring</text>
+  <text x="304" y="363" font-size="18" font-weight="400" fill="#182f49">An uptime check, five policies and one log-based metric</text>
+  <path d="M85 388 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="420" r="18" fill="#146238"/>
+  <text x="49" y="426" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="84" y="427" font-size="20" font-weight="700" fill="#146238">Fault and recovery</text>
+  <text x="304" y="427" font-size="18" font-weight="400" fill="#182f49">Reduce the MIG target from two to one, then restore two.</text>
+  <path d="M85 452 H831" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="484" r="18" fill="#146238"/>
+  <text x="49" y="490" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+  <text x="84" y="491" font-size="20" font-weight="700" fill="#146238">Cleanup</text>
+  <text x="304" y="491" font-size="18" font-weight="400" fill="#182f49">25 root + 13 bootstrap entries removed. Zero active in scope.</text>
+</svg>

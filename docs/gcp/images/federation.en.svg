@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="616" viewBox="0 0 860 616" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">GCP · OIDC and state access during the experiment</title>
+  <desc id="desc">GCP exchanges a GitHub identity token for temporary credentials. The two paths show plan and apply.</desc>
+  <rect x="0" y="0" width="860" height="616" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#e0f5e7" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#146238" text-anchor="middle">GCP</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">OIDC and state access during the experiment</text>
+  <rect x="22" y="77" width="816" height="72" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="430" y="108" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">GitHub Actions requests an OIDC token</text>
+  <text x="430" y="134" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">GitHub signs a JWT with a subject specific to the PR or deployment environment.</text>
+  <path d="M430 149 L430 171 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="179" width="816" height="77" rx="10" fill="#e0f5e7" stroke="#6cb28a"/>
+  <text x="430" y="212.5" font-size="20" font-weight="700" fill="#146238" text-anchor="middle">Workload Identity Federation  ·  STS</text>
+  <text x="430" y="238.5" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Check attributes and subject, then impersonate the permitted service account.</text>
+  <path d="M430 256 V274 M221 274 H639" fill="none" stroke="#526d87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M221 274 L221 292 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M639 274 L639 292 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="300" width="398" height="235" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <rect x="32" y="310" width="378" height="45" rx="10" fill="#e0f5e7" stroke="none"/>
+  <text x="221" y="339" font-size="19" font-weight="700" fill="#146238" text-anchor="middle">Pull request  /  terraform plan</text>
+  <text x="221" y="384" font-size="17" font-weight="700" fill="#354f68" text-anchor="middle">pull_request</text>
+  <text x="50" y="419" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">1</text>
+  <text x="72" y="419" font-size="17" font-weight="400" fill="#182f49">PR service account  ·  Read-only role</text>
+  <text x="50" y="451" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">2</text>
+  <text x="72" y="451" font-size="17" font-weight="400" fill="#182f49">Read GCS state with -lock=false.</text>
+  <text x="50" y="483" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">3</text>
+  <text x="72" y="483" font-size="17" font-weight="400" fill="#182f49">Read the current cloud configuration.</text>
+  <text x="50" y="515" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">4</text>
+  <text x="72" y="515" font-size="17" font-weight="400" fill="#182f49">Review the planned changes.</text>
+  <rect x="440" y="300" width="398" height="235" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <rect x="450" y="310" width="378" height="45" rx="10" fill="#e0f5e7" stroke="none"/>
+  <text x="639" y="339" font-size="19" font-weight="700" fill="#146238" text-anchor="middle">Apply  /  terraform apply</text>
+  <text x="639" y="384" font-size="17" font-weight="700" fill="#354f68" text-anchor="middle">environment:terraform-production</text>
+  <text x="468" y="419" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">1</text>
+  <text x="490" y="419" font-size="17" font-weight="400" fill="#182f49">Apply service account  ·  CRUD role</text>
+  <text x="468" y="451" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">2</text>
+  <text x="490" y="451" font-size="17" font-weight="400" fill="#182f49">Acquire the GCS state lock.</text>
+  <text x="468" y="483" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">3</text>
+  <text x="490" y="483" font-size="17" font-weight="400" fill="#182f49">Apply changes through cloud APIs.</text>
+  <text x="468" y="515" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">4</text>
+  <text x="490" y="515" font-size="17" font-weight="400" fill="#182f49">Save state and release the lock.</text>
+  <rect x="22" y="550" width="816" height="48" rx="9" fill="#e0f5e7" stroke="none"/>
+  <text x="430" y="581" font-size="18" font-weight="700" fill="#146238" text-anchor="middle">State access uses Object Viewer for PRs and Object Admin for apply.</text>
+</svg>

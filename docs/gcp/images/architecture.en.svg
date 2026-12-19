@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="662" viewBox="0 0 860 662" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">GCP · Public endpoint and private web tier</title>
+  <desc id="desc">GCP routes HTTP to two private VMs across zones. Packages use Cloud NAT. Monitoring, identity and state paths appear below.</desc>
+  <rect x="0" y="0" width="860" height="662" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#e0f5e7" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#146238" text-anchor="middle">GCP</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">Public endpoint and private web tier</text>
+  <rect x="22" y="77" width="816" height="82" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <rect x="35" y="90" width="148" height="56" rx="10" fill="#e0f5e7" stroke="none"/>
+  <text x="109" y="113" font-size="17" font-weight="700" fill="#146238" text-anchor="middle">Client</text>
+  <text x="109" y="135" font-size="17" font-weight="400" fill="#146238" text-anchor="middle">HTTP :80</text>
+  <path d="M193 118 L222 118 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="530" y="110" font-size="21" font-weight="700" fill="#182f49" text-anchor="middle">Global External Application LB</text>
+  <text x="530" y="137" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Global IPv4  →  HTTP proxy  →  URL map  →  Backend service</text>
+  <path d="M430 159 V178 M225 178 H635" fill="none" stroke="#526d87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M225 178 L225 198 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M635 178 L635 198 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="207" width="816" height="156" rx="10" fill="#e0f5e7" stroke="#6cb28a"/>
+  <text x="430" y="236" font-size="18" font-weight="700" fill="#146238" text-anchor="middle">Tokyo regional MIG  ·  TCP 80 only from GFE and health check ranges</text>
+  <rect x="38" y="250" width="384" height="72" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="230" y="281" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">VM  ·  asia-northeast1-a</text>
+  <text x="230" y="307" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Ubuntu 24.04  /  Nginx</text>
+  <rect x="438" y="250" width="384" height="72" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="630" y="281" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">VM  ·  asia-northeast1-c</text>
+  <text x="630" y="307" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Ubuntu 24.04  /  Nginx</text>
+  <text x="430" y="348" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Both VMs have private addresses only  ·  No SSH from the internet</text>
+  <path d="M430 363 L430 385 m-6 -7 l6 7 6 -7" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="394" width="816" height="75" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="39" y="425" font-size="18" font-weight="700" fill="#146238">Package downloads</text>
+  <text x="39" y="450" font-size="16" font-weight="400" fill="#354f68">Outbound from VMs</text>
+  <path d="M245 431 L277 431 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="557" y="425" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">Cloud NAT</text>
+  <text x="557" y="451" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Configured by Cloud Router  ·  TCP 80 and 443</text>
+  <text x="26" y="507" font-size="18" font-weight="700" fill="#146238">Telemetry</text>
+  <text x="191" y="507" font-size="18" font-weight="400" fill="#182f49">5 Cloud Monitoring policies  ·  LB and health logs in Cloud Logging</text>
+  <path d="M23 529 H837" fill="none" stroke="#cbd8e3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="26" y="562" font-size="19" font-weight="700" fill="#146238">Deployment and state management</text>
+  <rect x="22" y="580" width="211" height="64" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="127.5" y="607" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">GitHub Actions</text>
+  <text x="127.5" y="633" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">OIDC</text>
+  <path d="M240 612 L265 612 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="272" y="580" width="310" height="64" rx="10" fill="#e0f5e7" stroke="#6cb28a"/>
+  <text x="427" y="607" font-size="20" font-weight="700" fill="#146238" text-anchor="middle">WIF  /  Service accounts</text>
+  <text x="427" y="633" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">Cloud APIs via temporary access</text>
+  <path d="M589 612 L614 612 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="621" y="580" width="217" height="64" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="729.5" y="607" font-size="20" font-weight="700" fill="#182f49" text-anchor="middle">Remote state</text>
+  <text x="729.5" y="633" font-size="17" font-weight="400" fill="#354f68" text-anchor="middle">GCS  ·  Native locking</text>
+</svg>

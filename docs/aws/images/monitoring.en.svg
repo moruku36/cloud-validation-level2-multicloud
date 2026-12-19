@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="586" viewBox="0 0 860 586" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">AWS · Seven CloudWatch alarms</title>
+  <desc id="desc">AWS monitoring sources, signals and alert conditions, read from left to right.</desc>
+  <rect x="0" y="0" width="860" height="586" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#fff0d9" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#914600" text-anchor="middle">AWS</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">Seven CloudWatch alarms</text>
+  <text x="109" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">Source</text>
+  <text x="348" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">Signal or event</text>
+  <text x="663" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">Trigger and evaluation period</text>
+  <rect x="22" y="120" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="157" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">Target group</text>
+  <path d="M201 150 L220 150 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="120" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="157" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">HealthyHostCount</text>
+  <path d="M475 150 L494 150 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="120" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="145" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Healthy targets &lt; 1</text>
+  <text x="670" y="168" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">2 × 1 min</text>
+  <rect x="22" y="188" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="225" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">Target group</text>
+  <path d="M201 218 L220 218 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="188" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="225" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">UnHealthyHostCount</text>
+  <path d="M475 218 L494 218 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="188" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="213" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Unhealthy targets ≥ 1</text>
+  <text x="670" y="236" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">2 × 1 min</text>
+  <rect x="22" y="256" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="293" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">ALB + Target</text>
+  <path d="M201 286 L220 286 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="256" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="293" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">ELB + Target 5xx</text>
+  <path d="M475 286 L494 286 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="256" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="281" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">At least 5 errors</text>
+  <text x="670" y="304" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">5 min</text>
+  <rect x="22" y="324" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="361" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">EC2 × 2</text>
+  <path d="M201 354 L220 354 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="324" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="361" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">CPUUtilization</text>
+  <path d="M475 354 L494 354 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="324" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="349" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Mean CPU ≥ 80% per VM</text>
+  <text x="670" y="372" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">3 × 5 min</text>
+  <rect x="22" y="392" width="172" height="60" rx="10" fill="#fff0d9" stroke="none"/>
+  <text x="108" y="429" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">EC2 × 2</text>
+  <path d="M201 422 L220 422 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="392" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="429" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">StatusCheckFailed</text>
+  <path d="M475 422 L494 422 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="392" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="417" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Value ≥ 1 or missing</text>
+  <text x="670" y="440" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">2 × 1 min</text>
+  <text x="430" y="492" font-size="18" font-weight="400" fill="#354f68" text-anchor="middle">ALB access logs  →  Dedicated S3 bucket  →  Delete after 14 days</text>
+  <rect x="22" y="517" width="816" height="48" rx="9" fill="#fff0d9" stroke="none"/>
+  <text x="430" y="548" font-size="18" font-weight="700" fill="#914600" text-anchor="middle">CPU and status checks run per instance. External notifications were disabled.</text>
+</svg>

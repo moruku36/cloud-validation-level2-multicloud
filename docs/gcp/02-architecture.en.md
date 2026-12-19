@@ -6,9 +6,9 @@
 
 ## Architecture Diagram
 
-![Detailed architecture diagram of GCP AI Infrastructure Validation](images/gcp-architecture.png)
+![GCP routes HTTP to two private VMs across zones. Packages use Cloud NAT. Monitoring, identity and state paths appear below.](images/architecture.en.svg)
 
-This diagram color-codes web requests, VM package retrieval, and monitoring/control traffic, and shows the overall configuration at validation time, including the Terraform delivery path and Remote State. The CIDRs and sizes in the diagram are repository defaults; environment-specific values such as the real Project ID, Public IP, Service Account, and State Bucket name are not shown.
+[Open the original full-resolution diagram (PNG)](images/gcp-architecture.png)
 
 ### Communication and Scope of Responsibility
 
@@ -18,58 +18,6 @@ This diagram color-codes web requests, VM package retrieval, and monitoring/cont
 - LB access logs and health-check transitions are stored in Cloud Logging, and the Uptime Check, native metrics, and log-based metric are evaluated by 5 Alert Policies.
 - GitHub Actions exchanges OIDC with Workload Identity Federation, with separate Service Accounts for PR and Apply. No long-lived keys are used, and State is protected by GCS versioning and native locking.
 - Build, HTTP 200, Monitoring, failure recovery, and cleanup have been verified, and the validation resources in the cloud are now deleted. The Terraform code is retained for reproduction.
-
-### Detailed Mermaid Diagram
-
-```mermaid
-flowchart TB
-  client((Internet Client))
-
-  subgraph gcp["Google Cloud / Tokyo (asia-northeast1)"]
-    ip["Global External IPv4 Address"]
-
-    subgraph LB["Global External Application Load Balancer"]
-      fwd["Global Forwarding Rule (:80)"]
-      proxy["Target HTTP Proxy"]
-      urlmap["URL Map"]
-      backend["Backend Service + HTTP Health Check"]
-    end
-
-    subgraph vpc["Custom Mode VPC Network"]
-      subgraph subnet["Regional Private Subnet (10.0.1.0/24)"]
-        mig["Regional MIG (Fixed 2 instances / EVEN spread)"]
-        vm1["VM Web #1 (Zone asia-northeast1-a)<br/>Ubuntu 24.04 + Nginx (No Ext IP)"]
-        vm2["VM Web #2 (Zone asia-northeast1-c)<br/>Ubuntu 24.04 + Nginx (No Ext IP)"]
-        nat["Cloud Router + Cloud NAT<br/>(Egress TCP 80/443 only)"]
-      end
-
-      fw_in["Firewall: Allow GFE & Health Check<br/>130.211.0.0/22, 35.191.0.0/16 (TCP 80)"]
-      fw_eg["Firewall: Egress Allow TCP 80/443 only"]
-    end
-
-    logs["Cloud Logging (_Default bucket)<br/>LB Access Logs & Health Transitions"]
-    monitor["Cloud Monitoring<br/>Uptime Check + 5 Alert Policies + 1 Log Metric"]
-    state["GCS Remote State Bucket<br/>(Uniform Access + Native Backend Lock)"]
-    wif["Workload Identity Federation<br/>PR SA (Viewer) / Apply SA (Editor)"]
-  end
-
-  github["GitHub Actions Runner"]
-
-  client -->|"HTTP :80"| ip --> fwd --> proxy --> urlmap --> backend
-  backend -->|"TCP :80 (GFE CIDRs only)"| mig
-  mig --- vm1 & vm2
-  vm1 --> nat
-  vm2 --> nat
-
-  backend -. "Health check transitions & access logs" .-> logs
-  logs -. "log-based metric" .-> monitor
-  backend -. "HTTP 5xx & request count" .-> monitor
-  mig -. "MIG Size & CPU metrics" .-> monitor
-
-  github -->|"GitHub OIDC Token"| wif
-  wif --> state
-  wif -->|"Google Cloud APIs"| gcp
-```
 
 ## Communication Rules and Firewall Boundaries
 

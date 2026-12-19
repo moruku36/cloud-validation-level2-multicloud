@@ -14,51 +14,7 @@ Log Analytics was not adopted this time. In the target Subscription, the require
 
 ## Monitored Items
 
-```mermaid
-flowchart LR
-    subgraph DataSources["Monitoring data sources"]
-        AppGW["Application Gateway Standard_v2"]
-        VMs["Backend VMs (Zone 1 & Zone 2)"]
-        ActLog["Subscription Activity Log"]
-    end
-
-    subgraph Metrics["Azure Monitor signals"]
-        M1["HealthyHostCount"]
-        M2["UnhealthyHostCount"]
-        M3["ResponseStatus (5xx)"]
-        M4["Percentage CPU (per VM)"]
-        M5["VmAvailabilityMetric (per VM)"]
-        M6["Microsoft.Compute/virtualMachines/deallocate"]
-    end
-
-    subgraph Alerts["Azure Monitor Alert Rules (8 total)"]
-        A1["Web down (Sev 1 / <1)"]
-        A2["Backend unhealthy (Sev 2 / >0)"]
-        A3["HTTP 5xx (Sev 2 / >5)"]
-        A4["VM high CPU x2 (Sev 2 / >80%)"]
-        A5["VM availability drop x2 (Sev 1 / <1)"]
-        A6["Activity Log Alert (VM stop operation)"]
-    end
-
-    subgraph Handlers["Actions & logs"]
-        AG["Action Group<br/>(notification integration)"]
-        DiagStorage["Storage Account<br/>(AppGW Access Logs 30 days)"]
-    end
-
-    AppGW --> M1 & M2 & M3
-    VMs --> M4 & M5
-    ActLog --> M6
-    AppGW -.->|"access logs"| DiagStorage
-
-    M1 --> A1
-    M2 --> A2
-    M3 --> A3
-    M4 --> A4
-    M5 --> A5
-    M6 --> A6
-
-    A1 & A2 & A3 & A4 & A5 & A6 --> AG
-```
+![Azure monitoring sources, signals and alert conditions, read from left to right.](images/monitoring.en.svg)
 
 | Target | Signal | Condition | Period | Severity |
 |---|---|---:|---:|---:|
@@ -106,40 +62,7 @@ The standard platform metrics themselves need no additional collection settings.
 
 ## Failure Test
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Tester as Tester (AI/Human)
-    participant AGW as Application Gateway
-    participant VM1 as VM Web #1 (Zone 1)
-    participant VM2 as VM Web #2 (Zone 2)
-    participant AM as Azure Monitor (Alerts/Metrics)
-    actor Client as External client (curl)
-
-    Note over VM1,VM2: Normal operation (both Zones healthy)
-    Client->>AGW: HTTP GET /
-    AGW->>VM1: Routing
-    AGW-->>Client: HTTP 200 OK (2 Healthy / 0 Unhealthy)
-
-    Note over Tester,VM1: Fault injection (deallocate VM #1)
-    Tester->>VM1: az vm deallocate
-    VM1-->>VM1: Stopped and deallocated
-    AGW->>VM1: Health Probe (every 30 sec x 3 consecutive failures)
-    AGW-->>AGW: Remove VM1 from Backend pool (UnhealthyHostCount = 1)
-    AM-->>AM: Metric Alert raised (Unhealthy detected / Fired)
-
-    Note over Client,AGW: Confirm service continuity
-    Client->>AGW: HTTP GET /
-    AGW->>VM2: Forward traffic to the running VM2
-    AGW-->>Client: HTTP 200 OK (continued without downtime)
-
-    Note over Tester,VM1: Recovery phase (start VM #1)
-    Tester->>VM1: az vm start
-    VM1-->>VM1: OS & Nginx startup complete
-    AGW->>VM1: Health Probe (HTTP 200 response received)
-    AGW-->>AGW: Return VM1 to the Backend pool (HealthyHostCount = 2)
-    AM-->>AM: Alert automatically resolved after the 5-minute evaluation window (Resolved)
-```
+![Azure · VM deallocation and recovery. Activity Log recorded the operation. The other VM returned 200. UnhealthyHostCount returned to zero. The alert cleared.](images/recovery.en.svg)
 
 Only 1 of the 2 Backend VMs was deallocated, and the other was kept running.
 

@@ -6,52 +6,9 @@
 
 ## Architecture Diagram
 
-![Architecture diagram of the AWS validation environment](images/aws-architecture.png)
+![AWS routes HTTP to two private VMs across zones. Packages use S3 Gateway Endpoint. Monitoring, identity and state paths appear below.](images/architecture.en.svg)
 
-```mermaid
-flowchart TB
-    Internet((Internet User))
-
-    subgraph AWS["AWS / ap-northeast-1 (Tokyo)"]
-        subgraph VPC["VPC (10.0.0.0/16)"]
-            IGW["Internet Gateway"]
-
-            subgraph Public["Public Subnets (2 AZs)"]
-                ALB["Application Load Balancer<br/>Internet-facing / HTTP :80"]
-                RT_Pub["Public Route Table<br/>0.0.0.0/0 -> IGW"]
-            end
-
-            subgraph Private["Private Subnets (2 AZs)"]
-                subgraph AZ_1["AZ 1 (ap-northeast-1a)"]
-                    EC2A["EC2 Web #1<br/>AL2023 + Nginx<br/>No Public IP"]
-                end
-                subgraph AZ_2["AZ 2 (ap-northeast-1c)"]
-                    EC2B["EC2 Web #2<br/>AL2023 + Nginx<br/>No Public IP"]
-                end
-                RT_Priv["Private Route Table<br/>No 0.0.0.0/0 Route<br/>S3 PL -> S3 Endpoint"]
-            end
-
-            S3EP["S3 Gateway Endpoint<br/>com.amazonaws.ap-northeast-1.s3<br/>Amazon Linux repo"]
-        end
-
-        subgraph Monitoring["Observability"]
-            CW["CloudWatch Alarms (7 alarms)<br/>HealthyHost / 5xx / CPU / StatusCheck"]
-            S3Log["S3 Bucket<br/>ALB Access Logs (14-day retention)"]
-        end
-    end
-
-    Internet -->|"HTTP :80"| ALB
-    IGW --- ALB
-    ALB -->|"HTTP :80<br/>(Source: ALB-SG)"| EC2A
-    ALB -->|"HTTP :80<br/>(Source: ALB-SG)"| EC2B
-    EC2A -->|"HTTPS :443<br/>(S3 Prefix List)"| S3EP
-    EC2B -->|"HTTPS :443<br/>(S3 Prefix List)"| S3EP
-
-    ALB -. "Access log delivery" .-> S3Log
-    ALB -. "ELB/Target metrics" .-> CW
-    EC2A -. "System/Instance metrics" .-> CW
-    EC2B -. "System/Instance metrics" .-> CW
-```
+[Open the original full-resolution diagram (PNG)](images/aws-architecture.png)
 
 ## Traffic Rules and Security Boundaries
 

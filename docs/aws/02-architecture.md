@@ -2,52 +2,9 @@
 
 ## 構成図
 
-![AWS検証環境のアーキテクチャ構成図](images/aws-architecture.png)
+![AWSの公開入口から2ゾーンの非公開VMへ。パッケージ取得はS3 Gateway Endpointを経由。監視・認証・Stateの経路は下段。](images/architecture.ja.svg)
 
-```mermaid
-flowchart TB
-    Internet((Internet User))
-
-    subgraph AWS["AWS / ap-northeast-1 (Tokyo)"]
-        subgraph VPC["VPC (10.0.0.0/16)"]
-            IGW["Internet Gateway"]
-
-            subgraph Public["Public Subnets (2 AZs)"]
-                ALB["Application Load Balancer<br/>Internet-facing / HTTP :80"]
-                RT_Pub["Public Route Table<br/>0.0.0.0/0 -> IGW"]
-            end
-
-            subgraph Private["Private Subnets (2 AZs)"]
-                subgraph AZ_1["AZ 1 (ap-northeast-1a)"]
-                    EC2A["EC2 Web #1<br/>AL2023 + Nginx<br/>No Public IP"]
-                end
-                subgraph AZ_2["AZ 2 (ap-northeast-1c)"]
-                    EC2B["EC2 Web #2<br/>AL2023 + Nginx<br/>No Public IP"]
-                end
-                RT_Priv["Private Route Table<br/>No 0.0.0.0/0 Route<br/>S3 PL -> S3 Endpoint"]
-            end
-
-            S3EP["S3 Gateway Endpoint<br/>com.amazonaws.ap-northeast-1.s3<br/>Amazon Linux repo"]
-        end
-
-        subgraph Monitoring["Observability"]
-            CW["CloudWatch Alarms (7件)<br/>HealthyHost / 5xx / CPU / StatusCheck"]
-            S3Log["S3 Bucket<br/>ALB Access Logs (14日保持)"]
-        end
-    end
-
-    Internet -->|"HTTP :80"| ALB
-    IGW --- ALB
-    ALB -->|"HTTP :80<br/>(Source: ALB-SG)"| EC2A
-    ALB -->|"HTTP :80<br/>(Source: ALB-SG)"| EC2B
-    EC2A -->|"HTTPS :443<br/>(S3 Prefix List)"| S3EP
-    EC2B -->|"HTTPS :443<br/>(S3 Prefix List)"| S3EP
-
-    ALB -. "アクセスログ配信" .-> S3Log
-    ALB -. "ELB/Targetメトリクス" .-> CW
-    EC2A -. "System/Instanceメトリクス" .-> CW
-    EC2B -. "System/Instanceメトリクス" .-> CW
-```
+[検証時の詳細図を原寸で開く（PNG）](images/aws-architecture.png)
 
 ## 通信ルールとセキュリティ境界
 

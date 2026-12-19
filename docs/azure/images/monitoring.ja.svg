@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="654" viewBox="0 0 860 654" role="img" aria-labelledby="title desc" font-family="Arial, 'Noto Sans JP', 'Yu Gothic', sans-serif">
+  <title id="title">Azure · Azure Monitorの8ルール</title>
+  <desc id="desc">Azureの監視対象、指標と発報条件。各行を左から右に読む。</desc>
+  <rect x="0" y="0" width="860" height="654" rx="15" fill="#f6f8fb" stroke="none"/>
+  <rect x="22" y="18" width="108" height="38" rx="8" fill="#e3f2ff" stroke="none"/>
+  <text x="76" y="44" font-size="21" font-weight="700" fill="#0b548a" text-anchor="middle">Azure</text>
+  <text x="150" y="45" font-size="24" font-weight="700" fill="#182f49">Azure Monitorの8ルール</text>
+  <text x="109" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">監視対象</text>
+  <text x="348" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">指標・イベント</text>
+  <text x="663" y="99" font-size="18" font-weight="700" fill="#354f68" text-anchor="middle">発報条件と評価期間</text>
+  <rect x="22" y="120" width="172" height="60" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="108" y="157" font-size="18" font-weight="700" fill="#0b548a" text-anchor="middle">App Gateway</text>
+  <path d="M201 150 L220 150 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="120" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="157" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">HealthyHostCount</text>
+  <path d="M475 150 L494 150 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="120" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="145" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">正常な台数が1未満</text>
+  <text x="670" y="168" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">5分  /  重大度1</text>
+  <rect x="22" y="188" width="172" height="60" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="108" y="225" font-size="18" font-weight="700" fill="#0b548a" text-anchor="middle">App Gateway</text>
+  <path d="M201 218 L220 218 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="188" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="225" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">UnhealthyHostCount</text>
+  <path d="M475 218 L494 218 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="188" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="213" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">異常な台数が0超</text>
+  <text x="670" y="236" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">5分  /  重大度2</text>
+  <rect x="22" y="256" width="172" height="60" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="108" y="293" font-size="18" font-weight="700" fill="#0b548a" text-anchor="middle">App Gateway</text>
+  <path d="M201 286 L220 286 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="256" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="293" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">ResponseStatus</text>
+  <path d="M475 286 L494 286 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="256" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="281" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">5xxが5件超</text>
+  <text x="670" y="304" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">5分  /  重大度2</text>
+  <rect x="22" y="324" width="172" height="60" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="108" y="361" font-size="18" font-weight="700" fill="#0b548a" text-anchor="middle">VM × 2</text>
+  <path d="M201 354 L220 354 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="324" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="361" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">Percentage CPU</text>
+  <path d="M475 354 L494 354 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="324" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="349" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">平均80%超</text>
+  <text x="670" y="372" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">5分  /  重大度2</text>
+  <rect x="22" y="392" width="172" height="60" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="108" y="429" font-size="18" font-weight="700" fill="#0b548a" text-anchor="middle">VM × 2</text>
+  <path d="M201 422 L220 422 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="392" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="429" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">VmAvailabilityMetric</text>
+  <path d="M475 422 L494 422 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="392" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="417" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">平均1未満</text>
+  <text x="670" y="440" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">5分  /  重大度1</text>
+  <rect x="22" y="460" width="172" height="60" rx="10" fill="#e3f2ff" stroke="none"/>
+  <text x="108" y="497" font-size="18" font-weight="700" fill="#0b548a" text-anchor="middle">Activity Log</text>
+  <path d="M201 490 L220 490 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="228" y="460" width="240" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="348" y="497" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">VM deallocate</text>
+  <path d="M475 490 L494 490 m-7 -6 l7 6 -7 6" fill="none" stroke="#526d87" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502" y="460" width="336" height="60" rx="10" fill="#ffffff" stroke="#c9d6e3"/>
+  <text x="670" y="485" font-size="18" font-weight="700" fill="#182f49" text-anchor="middle">VMの割り当て解除</text>
+  <text x="670" y="508" font-size="16" font-weight="400" fill="#354f68" text-anchor="middle">操作イベント</text>
+  <text x="430" y="560" font-size="18" font-weight="400" fill="#354f68" text-anchor="middle">ゲートウェイのアクセスログ  →  専用ストレージ  →  30日後に削除</text>
+  <rect x="22" y="585" width="816" height="48" rx="9" fill="#e3f2ff" stroke="none"/>
+  <text x="430" y="616" font-size="18" font-weight="700" fill="#0b548a" text-anchor="middle">全ルールをAction Groupに接続。通知先は未設定。</text>
+</svg>
