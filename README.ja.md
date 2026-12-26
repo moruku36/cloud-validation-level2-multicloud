@@ -4,7 +4,7 @@
 
 人間が要件・権限・承認条件を決め、CodexがAWS、Azure、Google Cloudで小規模なWeb基盤の構築から障害対応、撤去までを担当した実験です。
 
-**[実験の振り返りと次の検証案](docs/research-review.md)** · [3社の最終比較レポート](docs/final-report.md) · [Level 3の設計評価](https://github.com/moruku36/cloud-validation-level3-architect)
+**[実験の振り返りと次の検証案](docs/research-review.md)** · [実クラウド操作経路](docs/research-execution-routes.md) · [3社の最終比較レポート](docs/final-report.md) · [Level 3の設計評価](https://github.com/moruku36/cloud-validation-level3-architect)
 
 [**AWS**](aws/README.md) · [**Azure**](azure/README.md) · [**Google Cloud**](gcp/README.md)
 
