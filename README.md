@@ -4,7 +4,7 @@
 
 An engineer defined the requirements, permissions and approvals. Codex implemented a small web platform on AWS, Azure and Google Cloud, diagnosed failures and carried out cleanup.
 
-**[Research review and next experiments](docs/research-review.en.md)** · [Cross-cloud final report](docs/final-report.en.md) · [Level 3 design study](https://github.com/moruku36/cloud-validation-level3-architect)
+**[Research review and next experiments](docs/research-review.en.md)** · [Live reproduction routes](docs/research-execution-routes.en.md) · [Cross-cloud final report](docs/final-report.en.md) · [Level 3 design study](https://github.com/moruku36/cloud-validation-level3-architect)
 
 [**AWS**](aws/README.en.md) · [**Azure**](azure/README.en.md) · [**Google Cloud**](gcp/README.en.md)
 
