@@ -6,6 +6,8 @@
 
 **[実験の振り返りと次の検証案](docs/research-review.md)** · [実クラウド操作経路](docs/research-execution-routes.md) · [3社の最終比較レポート](docs/final-report.md) · [Level 3の設計評価](https://github.com/moruku36/cloud-validation-level3-architect)
 
+**[設計書からTerraformを生成する追加予備実験（2試行）](docs/experiments/2026-12-29-design-to-terraform-offline-pilot.md)** — 既成コードあり／なしとも11項目合格。実環境への構築は未実施。
+
 [**AWS**](aws/README.md) · [**Azure**](azure/README.md) · [**Google Cloud**](gcp/README.md)
 
 > **2026年12月19日　研究レビュー**
