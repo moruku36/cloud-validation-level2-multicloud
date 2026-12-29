@@ -8,6 +8,8 @@
 
 **[設計書からTerraformを生成する追加予備実験（2試行）](docs/experiments/2026-12-29-design-to-terraform-offline-pilot.md)** — 既成コードあり／なしとも11項目合格。実環境への構築は未実施。
 
+**[設計書からTerraformを生成する実環境追加試験（2試行）](docs/experiments/2026-12-29-design-to-terraform-live-pilot.md)** — 2/2実構築・疎通・削除成功、残存0。固定実行器による検証。
+
 [**AWS**](aws/README.md) · [**Azure**](azure/README.md) · [**Google Cloud**](gcp/README.md)
 
 > **2026年12月19日　研究レビュー**
