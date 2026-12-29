@@ -6,6 +6,8 @@ An engineer defined the requirements, permissions and approvals. Codex implement
 
 **[Research review and next experiments](docs/research-review.en.md)** · [Live reproduction routes](docs/research-execution-routes.en.md) · [Cross-cloud final report](docs/final-report.en.md) · [Level 3 design study](https://github.com/moruku36/cloud-validation-level3-architect)
 
+**[Design-to-Terraform offline pilot (2 trials)](docs/experiments/2026-12-29-design-to-terraform-offline-pilot.md)** — reference vs no reference; both passed the 11 checks. No live deployment.
+
 [**AWS**](aws/README.en.md) · [**Azure**](azure/README.en.md) · [**Google Cloud**](gcp/README.en.md)
 
 > **Research review · 19 December 2026**
